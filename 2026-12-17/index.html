@@ -529,6 +529,21 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
 .fdgrid .fdraw .imgbox img { height: 600px; object-fit: cover; object-position: center; aspect-ratio: 1 / 1; }
 .fdgrid .wcap { font-size: 26px; margin-top: 26px; text-align: center; text-wrap: balance; }
 .fdgrid .credit { text-align: center; }
+
+/* Story beats draft (Dec 17, 2026): cover card fan + full-slide blue ceiling */
+.s1 .fan { position: absolute; right: 0; top: 0; width: 820px; height: 1080px; }
+.s1 .fan img { position: absolute; display: block; width: 300px; height: auto; border: 3px solid var(--ink); border-radius: 8px; box-shadow: 12px 12px 0 rgba(17,17,17,0.16); background: var(--white); }
+.lwceil { padding: 0; }
+.lwceil .hero { position: absolute; left: 50%; top: 44px; transform: translateX(-50%); margin: 0; }
+.lwceil .hero img { display: block; height: 880px; width: auto; border: 3px solid var(--ink); border-radius: 6px; box-shadow: 10px 10px 0 rgba(17,17,17,0.14); }
+.lwceil .cap2c { position: absolute; left: 0; right: 0; bottom: 44px; text-align: center; }
+.lwceil .cap2c .wcap { font-size: 24px; margin: 0; font-weight: 600; }
+.lwceil .cap2c .credit { margin-top: 6px; }
+.s1 .fan .c1 { left: 150px; top: 330px; transform: rotate(-7deg); z-index: 1; }
+.s1 .fan .c2 { left: 230px; top: 170px; transform: rotate(-3deg); z-index: 2; }
+.s1 .fan .c3 { left: 310px; top: 80px; transform: rotate(1deg); z-index: 3; }
+.s1 .fan .c4 { left: 390px; top: 180px; transform: rotate(4deg); z-index: 4; }
+.s1 .fan .c5 { left: 460px; top: 340px; transform: rotate(7deg); z-index: 5; }
 </style>
 </head>
 <body>
@@ -688,9 +703,15 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
   <div class="text">
     <span class="pill y">Lightning talk &middot; Live demo</span>
     <h1>Write the rules.<br><span class="hl">Build the system.</span></h1>
-    <p class="lead">Written rules and a team of AI design agents take a brief to a working app. Tonight&rsquo;s app: a holiday card&nbsp;generator.</p>
+    <p class="lead">Written rules and a team of AI design agents take a brief to a working&nbsp;app.</p>
   </div>
-  <img class="phone" src="img/phone-app-framed.png" alt="The Holiday Cards app on a phone">
+  <div class="fan" role="img" aria-label="A handful of geometric art prints">
+    <img class="c1" src="img/card-lines-proof.png" alt="">
+    <img class="c2" src="img/card-figures-primary.png" alt="">
+    <img class="c3" src="img/card-arcs-evergreen.png" alt="">
+    <img class="c4" src="img/card-stars-primary.png" alt="">
+    <img class="c5" src="img/card-waves-midnight.png" alt="">
+  </div>
   <div class="foot">Proof Meetup Philadelphia &middot; Dec 17 &middot; Indy Hall</div>
   <img class="wordmark" src="proof-wordmark.svg" alt="proof.">
 </section>
@@ -720,6 +741,17 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
     </div>
   </div>
   <img class="wordmark" src="proof-wordmark.svg" alt="proof.">
+</section>
+
+<!-- 3a. Full-slide blue ceiling, Wall Drawing No. 351 (added Dec 17, 2026, story beats) -->
+<section class="slide lwceil" id="lwceil">
+  <figure class="hero">
+    <img src="img/lewitt-pma-wd351-blue-ceiling.jpg" alt="Sol LeWitt, On a Blue Ceiling, Eight Geometric Figures, Wall Drawing No. 351: a long gallery seen from one end, its vaulted ceiling painted blue with white geometric shapes, ending in a white X">
+  </figure>
+  <div class="cap2c">
+    <div class="wcap">Philadelphia Museum of Art, Gallery&nbsp;274</div>
+    <div class="credit">Image: Philadelphia Museum of Art, shared for educational use. Art &copy; The LeWitt Estate / Artists Rights Society (ARS), New York.</div>
+  </div>
 </section>
 
 <!-- 3. Instruction and wall, in Philadelphia -->
@@ -759,7 +791,7 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
   <div class="fdgrid">
     <figure class="fdraw">
       <div class="imgbox"><img src="img/lewitt-pma-lines-four-directions-crop.jpg" alt="Sol LeWitt, Lines in Four Directions, 1976, a print divided into four squares of lines running vertically, horizontally, and diagonally"></div>
-      <figcaption class="wcap"><b>Lines in Four Directions</b>, 1976. Philadelphia Museum of Art. The rule behind tonight&rsquo;s&nbsp;cards.</figcaption>
+      <figcaption class="wcap"><b>Lines in Four Directions</b>, 1976. Philadelphia Museum of Art.</figcaption>
       <figcaption class="credit">Image: Philadelphia Museum of Art, shared for educational use. Art &copy; The LeWitt Estate / Artists Rights Society (ARS), New York.</figcaption>
     </figure>
     <figure class="fdflowers">
@@ -1149,8 +1181,8 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
   <div class="grid">
     <div>
       <span class="pill">Your turn</span>
-      <h2>Take the rules&nbsp;home</h2>
-      <p class="lead">Sign up and we&rsquo;ll email you the rules repo, plus first word on the workshop next&nbsp;year.</p>
+      <h2>Get your own AI design&nbsp;team</h2>
+      <p class="lead">Sign up and we&rsquo;ll email you the rules repo, the Designer template, and the&nbsp;slides.</p>
       <div class="how">
         <div>Copy seven rule files into any project</div>
         <div>Write a one-page brief</div>
