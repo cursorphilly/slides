@@ -7,7 +7,7 @@ Slide decks from Proof Meetup Philadelphia, the Philadelphia community for build
 | Folder | Event | Live deck |
 |---|---|---|
 | `2026-11-17/` | November meetup at Indy Hall: welcome, sponsors, science fair recap, Think Pair Share breakouts, share back, and thank you (19 slides) | |
-| `2026-12-17/` | Proof Meetup Philadelphia at Indy Hall: opening and housekeeping slides, a placeholder for the first talk (slide 8), the "Write the rules. Build the system." talk, and a final thank-you slide (30 slides) | [proofphilly.com/slides](https://proofphilly.com/slides/) |
+| `2026-12-17/` | Proof Meetup Philadelphia at Indy Hall: opening and housekeeping slides, a placeholder for the first talk (slide 8), the "Write the rules. Build the system." talk, and a final thank-you slide (31 slides) | [proofphilly.com/slides](https://proofphilly.com/slides/) |
 
 ## Preview locally
 

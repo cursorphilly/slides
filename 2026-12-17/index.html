@@ -508,6 +508,27 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
 
 /* promise slide subline (Dec 17, 2026) */
 .promise .sub { font-size: 40px; font-weight: 500; letter-spacing: -0.015em; margin: 44px 0 0; color: var(--ink); text-wrap: balance; }
+
+/* Slide 12 simplified + new Lines in Four Directions slide (Dec 17, 2026) */
+.lw2 .pair { top: 236px; height: 780px; grid-template-columns: 720px 90px 1fr; align-items: center; }
+.lw2 .instrcard { padding: 64px 60px 68px; justify-content: center; }
+.lw2 .instrcard .k { margin-bottom: 22px; font-size: 21px; white-space: nowrap; }
+.lw2 .itext { font-size: 58px; line-height: 1.06; margin: 0; text-wrap: balance; }
+.lw2 .shapes { font-size: 34px; line-height: 1.4; font-weight: 500; margin: 40px 0 0; color: var(--ink); text-wrap: balance; }
+.lw2 .wallfig { align-items: center; }
+.lw2 .wallfig .k { align-self: flex-start; }
+.lw2 .wallfig img { height: 560px; }
+.lw2 .wallfig .wcap, .lw2 .wallfig .credit { align-self: stretch; text-align: center; }
+.lwfd { padding: 64px 96px 0; }
+.lwfd h2 { font-size: 64px; }
+.lwfd .pill { margin-bottom: 18px; }
+.fdgrid { position: absolute; left: 96px; right: 96px; top: 236px; bottom: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+.fdgrid figure { margin: 0; display: flex; flex-direction: column; min-height: 0; }
+.fdgrid .imgbox { height: 600px; display: flex; align-items: center; justify-content: center; }
+.fdgrid .imgbox img { display: block; max-height: 100%; max-width: 100%; width: auto; height: auto; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 8px 8px 0 var(--ink); background: var(--white); }
+.fdgrid .fdraw .imgbox img { height: 600px; object-fit: cover; object-position: center; aspect-ratio: 1 / 1; }
+.fdgrid .wcap { font-size: 26px; margin-top: 26px; text-align: center; text-wrap: balance; }
+.fdgrid .credit { text-align: center; }
 </style>
 </head>
 <body>
@@ -711,29 +732,42 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
     <div class="step">LeWitt in Philadelphia</div>
   </div>
   <div class="pair">
-    <div class="leftcol">
     <figure class="card instrcard">
-      <div class="k">The instruction &middot; Wall Drawing No. 351</div>
-      <p class="itext">On a blue ceiling, eight geometric figures:</p>
-      <ul class="figs"><li>Circle</li><li>Trapezoid</li><li>Parallelogram</li><li>Rectangle</li><li>Square</li><li>Triangle</li><li>Right triangle</li><li>X</li></ul>
-      <p class="isub">LeWitt wrote the instruction. Other people painted&nbsp;it.</p>
-      <figcaption class="credit">Instruction as given in the work&rsquo;s title, Philadelphia Museum of Art.</figcaption>
+      <div class="k">The instruction &middot; Wall Drawing No.&nbsp;351</div>
+      <p class="itext">&ldquo;On a blue ceiling,<br>eight geometric figures.&rdquo;</p>
+      <p class="shapes">Circle, square, rectangle, triangle, right triangle, trapezoid, parallelogram, and&nbsp;X.</p>
     </figure>
-    <figure class="card smallwork">
-      <img src="img/lewitt-pma-lines-four-directions.jpg" alt="Sol LeWitt, Lines in Four Directions, a print in the Philadelphia Museum of Art">
-      <figcaption><b>Lines in Four Directions</b>, 1976. Also in the Philadelphia Museum of Art, and the rule behind tonight&rsquo;s&nbsp;cards.
-      <span class="credit">Image: PMA, shared for educational&nbsp;use.</span></figcaption>
-    </figure>
-    </div>
     <div class="arrow">&rarr;</div>
     <figure class="wallfig">
       <div class="k">The wall, drawn by others</div>
       <img class="shot" src="img/lewitt-pma-wd351-blue-ceiling.jpg" alt="Sol LeWitt, On a Blue Ceiling, Eight Geometric Figures, Wall Drawing No. 351, at the Philadelphia Museum of Art">
-      <figcaption class="wcap"><b>On a Blue Ceiling, Eight Geometric Figures</b> (Wall Drawing No. 351), 1981. Philadelphia Museum of Art, Gallery 274.</figcaption>
+      <figcaption class="wcap"><b>On a Blue Ceiling, Eight Geometric Figures</b> (Wall Drawing No. 351), 1981. Philadelphia Museum of Art, Gallery&nbsp;274.</figcaption>
       <figcaption class="credit">Image: Philadelphia Museum of Art, shared for educational use. Art &copy; The LeWitt Estate / Artists Rights Society (ARS), New York.</figcaption>
     </figure>
   </div>
-  <div class="band2">LeWitt never touched this ceiling. The museum owns the idea and the right to have others carry it&nbsp;out.</div>
+</section>
+
+<!-- 4. Lines in Four Directions: print and flower garden (added Dec 17, 2026) -->
+<section class="slide lw lwfd" id="lwfd">
+  <div class="head">
+    <div>
+      <span class="pill">The idea &middot; Sol LeWitt</span>
+      <h2>Same rule, from print to&nbsp;garden</h2>
+    </div>
+    <div class="step">LeWitt in Philadelphia</div>
+  </div>
+  <div class="fdgrid">
+    <figure class="fdraw">
+      <div class="imgbox"><img src="img/lewitt-pma-lines-four-directions-crop.jpg" alt="Sol LeWitt, Lines in Four Directions, 1976, a print divided into four squares of lines running vertically, horizontally, and diagonally"></div>
+      <figcaption class="wcap"><b>Lines in Four Directions</b>, 1976. Philadelphia Museum of Art. The rule behind tonight&rsquo;s&nbsp;cards.</figcaption>
+      <figcaption class="credit">Image: Philadelphia Museum of Art, shared for educational use. Art &copy; The LeWitt Estate / Artists Rights Society (ARS), New York.</figcaption>
+    </figure>
+    <figure class="fdflowers">
+      <div class="imgbox"><img src="img/lewitt-pma-lines-flowers.jpg" alt="Sol LeWitt, Lines in Four Directions in Flowers, seen from above: four rectangular beds of plantings in rows running in four directions, framed by hedges, below the Philadelphia Museum of Art"></div>
+      <figcaption class="wcap"><b>Lines in Four Directions in Flowers</b>, realized 2012. William M. Reilly Memorial, Fairmount Park, beside the Philadelphia Museum&nbsp;of&nbsp;Art.</figcaption>
+      <figcaption class="credit">Photo: Philadelphia Museum of Art photography staff (Constance Mensh and Jason Wierzbicki), 2012. Art &copy; The LeWitt Estate / Artists Rights Society (ARS), New York.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <!-- 4. LeWitt example: Wall Drawing 85 (added Dec 16, 2026) -->
