@@ -484,6 +484,10 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
 .o-mal .sub { font-size: 42px; font-weight: 500; margin: 36px 0 0; letter-spacing: -0.02em; }
 .o-mal .hint { display: inline-block; margin-top: 44px; font-family: "Fira Code", monospace; font-size: 26px; border: 2.5px solid var(--ink); border-radius: 14px; padding: 14px 26px; background: var(--paper); }
 
+/* AWeber full-bleed sponsor slides (Dec 17, 2026) */
+.awfull { padding: 0; background: #0f1740; }
+.awfull img { position: absolute; inset: 0; display: block; width: 1920px; height: 1080px; object-fit: contain; object-position: center; }
+
 /* Sponsor thank-you slides (Dec 17, 2026): AWeber after Indy Hall, final thank-you at the end */
 .o-aw { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 72px; }
 .o-aw .pill { margin-bottom: 34px; }
@@ -544,6 +548,36 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
 .s1 .fan .c3 { left: 310px; top: 80px; transform: rotate(1deg); z-index: 3; }
 .s1 .fan .c4 { left: 390px; top: 180px; transform: rotate(4deg); z-index: 4; }
 .s1 .fan .c5 { left: 460px; top: 340px; transform: rotate(7deg); z-index: 5; }
+
+/* Dec 17, 2026 local draft: Indy Hall app shots, new prompt card crop, Designer reel slide */
+.t-proto .art img.phone-indy { height: 600px; width: auto; }
+.reel { padding: 56px 96px 0; }
+.reel .pill { margin-bottom: 16px; }
+.reel h2 { font-size: 68px; }
+.reel .sub { font-size: 32px; line-height: 1.3; margin: 18px 0 0; font-weight: 450; max-width: 1600px; }
+.reel .vid { position: absolute; left: 0; right: 0; top: 300px; display: flex; justify-content: center; }
+.reel .vid video { display: block; height: 690px; width: auto; aspect-ratio: 16 / 9; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 10px 10px 0 var(--ink); background: var(--paper); }
+.reel .wordmark { height: 48px; bottom: 40px; right: 96px; }
+
+/* Dec 17, 2026 local draft: sourdough photo beside the Designer reel on slide 31 */
+.reel .pair2 { position: absolute; left: 96px; right: 96px; top: 306px; height: 648px; display: flex; align-items: stretch; gap: 40px; }
+.reel .bake { position: relative; margin: 0; flex: 0 0 536px; height: 648px; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 10px 10px 0 var(--ink); overflow: hidden; background: var(--white); }
+.reel .bake img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.reel .bakecap { position: absolute; left: 20px; bottom: 20px; font-family: "Fira Code", monospace; font-size: 20px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); background: var(--yellow); border: 2.5px solid var(--ink); border-radius: 999px; padding: 8px 18px; }
+.reel .pair2 .vid { position: static; flex: 1 1 auto; display: flex; justify-content: flex-end; }
+.reel .pair2 .vid video { height: 648px; }
+
+/* 2026 in numbers recap (added Dec 17, 2026) */
+.o-recap h2 { font-size: 92px; }
+.o-recap .rgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; margin-top: 48px; }
+.o-recap .rc2 { display: grid; grid-template-columns: 370px 1fr; align-items: center; gap: 28px; padding: 30px 44px; height: 262px; }
+.o-recap .rc2.y { background: var(--yellow); }
+.o-recap .big { font-size: 132px; font-weight: 800; letter-spacing: -0.055em; line-height: 1; }
+.o-recap .lbl { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; margin-top: 12px; color: var(--ink); text-transform: none; font-family: inherit; }
+.o-recap .det { font-size: 29px; line-height: 1.38; font-weight: 500; border-left: 3px solid var(--stone); padding-left: 32px; text-wrap: balance; }
+.o-recap .rc2.y .det { border-left-color: var(--ink); }
+.o-recap .det ul { list-style: none; margin: 0; padding: 0; }
+.o-recap .det li { padding: 2px 0; }
 </style>
 </head>
 <body>
@@ -554,7 +588,7 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
 <section class="slide intro o-welcome" id="o1">
   <img class="bigwm" src="proof-wordmark.svg" alt="proof.">
   <span class="pill y">Proof Meetup Philadelphia</span>
-  <h1>Welcome<span class="hl">!</span></h1>
+  <h1><span class="hl">Welcome!</span></h1>
   <p class="start">We&rsquo;ll get started at <b>6:30 PM</b></p>
   <div class="row">
     <div class="card info"><div class="lbl">Wi-Fi</div><div class="v">Indy Hall</div><div class="v2">Password: <b>coworking</b></div></div>
@@ -585,9 +619,7 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
       <h2>Who&rsquo;s in the <span class="hl">room?</span></h2>
     </div>
     <div class="chips">
-      <span class="chip y"><b>140</b> registered</span>
-      <span class="chip"><b>139</b> approved</span>
-      <span class="chip"><b>44%</b> use Cursor regularly</span>
+      <span class="chip y"><b>44%</b> use Cursor regularly</span>
     </div>
   </div>
   <div class="panels">
@@ -629,6 +661,33 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
   <img class="wordmark" src="proof-wordmark.svg" alt="proof.">
 </section>
 
+
+<!-- Opening 4. 2026 in numbers (added Dec 17, 2026) -->
+<section class="slide intro o-recap" id="o-recap">
+  <span class="pill">Cursor&nbsp;Philly and Proof</span>
+  <h2>2026 in <span class="hl">numbers</span></h2>
+  <div class="rgrid">
+    <div class="card rc2 y">
+      <div><div class="big">15</div><div class="lbl">events</div></div>
+      <div class="det"><ul><li>12 monthly meetups</li><li>Caf&eacute; Cursor</li><li style="white-space:nowrap">Pennovation MCP&nbsp;Workshop</li><li>1 online session</li></ul></div>
+    </div>
+    <div class="card rc2">
+      <div><div class="big">1,122</div><div class="lbl">unique people</div></div>
+      <div class="det">2,003 total RSVPs<br><span style="white-space:nowrap">378 came back 2+&nbsp;times</span></div>
+    </div>
+    <div class="card rc2">
+      <div><div class="big">199+</div><div class="lbl">pizzas ordered</div></div>
+      <div class="det"><span style="white-space:nowrap">~1,600 slices across 11&nbsp;orders</span></div>
+    </div>
+    <div class="card rc2">
+      <div><div class="big">3</div><div class="lbl">Philly venues</div></div>
+      <div class="det"><ul><li>Indy Hall</li><li>Percy Diner &amp;&nbsp;Bar</li><li>Pennovation Center</li></ul></div>
+    </div>
+  </div>
+  <div class="foot">Proof Meetup Philadelphia &middot; Dec 17 &middot; Indy Hall</div>
+  <img class="wordmark" src="proof-wordmark.svg" alt="proof.">
+</section>
+
 <!-- Opening 4. How tonight works -->
 <section class="slide intro o-how" id="o4">
   <span class="pill">Tonight</span>
@@ -664,15 +723,19 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
   <img class="wordmark" src="proof-wordmark.svg" alt="proof.">
 </section>
 
-<!-- Opening 6. Thanks to AWeber (added Dec 17, 2026, from the Nov 17 deck) -->
-<section class="slide intro o-aw" id="o8">
-  <span class="pill">Thanks to</span>
-  <img class="awlogo" src="img/intro/aweber-logo-ink.png" alt="AWeber">
-  <h2>Integrates with <span class="hl">your businesses.</span></h2>
-  <p class="sub">A Philadelphia company. Connects to 750+ tools you already&nbsp;use.</p>
-  <div class="card awint"><img src="img/intro/aweber-integrations.png" alt="PayPal, Shopify, WordPress, Facebook, Zapier"></div>
-  <div class="url">aweber.com</div>
-  <img class="wordmark" src="proof-wordmark.svg" alt="proof.">
+<!-- Sponsor 1. AWeber App Builders 1 (updated AWeber slides, Dec 17, 2026; replaces older AWeber thank-you slide) -->
+<section class="slide awfull" id="aw1">
+  <img src="img/aweber-app-builders-1.png" alt="AWeber: An email marketing team for solo app builders">
+</section>
+
+<!-- Sponsor 2. AWeber App Builders 2 (updated AWeber slides, Dec 17, 2026; replaces older AWeber thank-you slide) -->
+<section class="slide awfull" id="aw2">
+  <img src="img/aweber-app-builders-2.png" alt="AWeber: Run your email marketing from ChatGPT or Claude">
+</section>
+
+<!-- Sponsor 3. AWeber App Builders 3 (updated AWeber slides, Dec 17, 2026; replaces older AWeber thank-you slide) -->
+<section class="slide awfull" id="aw3">
+  <img src="img/aweber-app-builders-3.png" alt="AWeber: Build your entire marketing lifecycle with AI">
 </section>
 
 <!-- Opening 6. House rules -->
@@ -1076,7 +1139,7 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
             <div class="ci"><span class="k">Palette chips</span><img src="img/ds/m-palettes-2.png" alt="Palette chips: Proof, Primary" style="width:300px"></div>
           </div>
           <div class="crow one">
-            <div class="ci"><span class="k">Prompt card + meta pills</span><img src="img/ds/m-prompt.png" alt="The prompt card with the written rule and the meta pills" style="width:640px"></div>
+            <div class="ci"><span class="k">Prompt card</span><img src="img/ds/m-prompt-indy-hall.png" alt="The prompt card with the written rule, the marks count, Draw it again, and Write your own" style="width:560px"></div>
           </div>
         </div>
         <div class="prev"><img src="img/ds/m-frame.png" alt="Card preview"><span class="k">Card preview</span></div>
@@ -1121,7 +1184,7 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
       <div class="step">Trail &middot; step 6 of 6</div>
     </div>
   </div>
-  <div class="art "><img src="img/trail-proto.png" alt="The Holiday Cards prototype: card preview, written instruction, and the five-step controls"><img class="plain" src="img/phone-app-framed.png" alt="The same prototype on a phone"></div>
+  <div class="art "><img src="img/holidays-desktop-indy-hall.png" alt="The Holiday Cards app on desktop: prompt card, card preview For Indy Hall, and the side panel"><img class="plain phone-indy" src="img/holidays-mobile-indy-hall-iphone.png" alt="The same app on a phone, For Indy Hall"></div>
   <div class="band"><div class="seg"><span class="k">Reads</span><span class="v">The hi-fi gallery</span></div><span class="arrow">&rarr;</span><div class="seg"><span class="k">Writes</span><span class="v"><code>app/</code>: a prototype you can click, one static&nbsp;page</span></div><span class="file">app/index.html</span></div>
 </section>
 
@@ -1176,6 +1239,27 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
   <img class="wordmark" src="proof-wordmark.svg" alt="proof.">
 </section>
 
+<!-- Designer reel (added Dec 17, 2026) -->
+<section class="slide reel" id="reel">
+  <div class="head">
+    <div>
+      <span class="pill">Designer agent</span>
+      <h2>Same rules, any&nbsp;product</h2>
+    </div>
+  </div>
+  <p class="sub">Taking a sourdough recipe from brief to PRD, wireframes, and hi-fi.</p>
+  <div class="pair2">
+  <figure class="bake">
+    <img src="img/sourdough-loaves.jpg" alt="Five sourdough loaves on a white marble counter, seen from above">
+    <figcaption class="bakecap">Yesterday&rsquo;s bake</figcaption>
+  </figure>
+  <div class="vid">
+    <video src="img/baking-calculator-reel.mp4" poster="img/baking-calculator-poster.png" autoplay loop muted playsinline preload="auto" aria-label="Screen recording of a baking calculator designed by the Designer agent, on phone and desktop"></video>
+  </div>
+  </div>
+  <img class="wordmark" src="proof-wordmark.svg" alt="proof.">
+</section>
+
 <!-- 21. Take the rules home + workshop sign-up (merged from the old slides 17 and 18, Dec 16, 2026) -->
 <section class="slide s8 s12 merged" id="s18">
   <div class="grid">
@@ -1219,6 +1303,24 @@ const QR_URLS = {
   workshop: "proofphilly.com/workshops",
 };
 document.querySelectorAll("[data-qr-url]").forEach(el => { el.textContent = QR_URLS[el.dataset.qrUrl]; });
+</script>
+<script id="reel-play">
+// Restart the Designer reel from the start whenever its slide comes into view.
+(function () {
+  var v = document.querySelector("#reel video");
+  if (!v || !("IntersectionObserver" in window)) return;
+  v.muted = true;
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio > 0.6) {
+        try { v.currentTime = 0; } catch (e) {}
+        var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+      } else {
+        v.pause();
+      }
+    });
+  }, { threshold: [0, 0.6, 1] }).observe(v);
+})();
 </script>
 <script id="deck-nav">
 // Keyboard navigation for presenting: Right/Down/Space/PageDown/Enter = next, Left/Up/PageUp/Backspace = previous,
