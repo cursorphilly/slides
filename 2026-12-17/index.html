@@ -607,6 +607,18 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
 @media print {
   .hood .rv, .hood .rv.rv-hidden { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* PRD slide: story -> requirement -> metric trace for the highlighted FR-006 row (added Dec 17, 2026) */
+#s9 .trace { position: absolute; left: 96px; right: 96px; bottom: 40px; display: grid; grid-template-columns: 1fr 56px 1fr 56px 1fr; align-items: stretch; }
+#s9 .trace .tb { background: var(--white); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 8px 8px 0 var(--ink); padding: 18px 26px 20px; display: flex; flex-direction: column; gap: 8px; min-height: 128px; }
+#s9 .trace .tb.hl { background: var(--yellow); }
+#s9 .trace .k { font-family: "Fira Code", monospace; font-size: 19px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+#s9 .trace .tb.hl .k { color: var(--ink); }
+#s9 .trace .k b { color: var(--ink); font-weight: 700; }
+#s9 .trace .v { margin: 0; font-size: 26px; line-height: 1.26; font-weight: 600; letter-spacing: -0.012em; color: var(--ink); text-wrap: balance; }
+#s9 .trace .ta { display: flex; align-items: center; justify-content: center; font-family: "Fira Code", monospace; font-size: 38px; color: var(--ink); padding-right: 8px; }
+#s9 .art { height: 560px; }
+#s9 .art img { max-height: 560px; }
 </style>
 </head>
 <body>
@@ -1093,7 +1105,13 @@ h2 { font-size: 84px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 
     </div>
   </div>
   <div class="art "><img src="img/trail-prd.png" alt="Functional requirements table from the PRD, with FR-006 highlighted"></div>
-  <div class="band"><div class="seg"><span class="k">Reads</span><span class="v">The brief</span></div><span class="arrow">&rarr;</span><div class="seg"><span class="k">Writes</span><span class="v"><code>docs/PRD.md</code>: stories, requirements, metrics</span></div><span class="file">docs/PRD.md &middot; section 6</span></div>
+  <div class="trace" aria-label="The highlighted FR-006 row traced from user story US-05 to requirement FR-006 to metric M4">
+    <div class="tb"><span class="k">User story &middot; <b>US-05</b></span><p class="v">As a tinkerer, I want the same seed to bring back the same card, so I never lose a&nbsp;favorite.</p></div>
+    <span class="ta" aria-hidden="true">&rarr;</span>
+    <div class="tb hl"><span class="k">Requirement &middot; <b>FR-006</b></span><p class="v">Same rule, palette and seed always give identical&nbsp;pixels.</p></div>
+    <span class="ta" aria-hidden="true">&rarr;</span>
+    <div class="tb"><span class="k">Metric &middot; <b>M4</b></span><p class="v">Determinism check passes for 100% of the 36 rule and palette pairs, checked automatically on every&nbsp;change.</p></div>
+  </div>
 </section>
 
 <!-- 14. Trail: lo-fi -->
