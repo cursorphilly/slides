@@ -1,0 +1,1391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>proof. · Cursor Philly · Nov 17</title>
+<script>
+/* ============================================================
+   EDIT HERE: wifi, questions, upcoming event, group URL, and newsletter URL.
+   Everything else in the deck reads from this block.
+   ============================================================ */
+window.DECK_CONFIG = {
+  // Welcome slide wifi (from the Canva deck)
+  wifiName:     "Indy Hall",
+  wifiPassword: "coworking",
+  timers: { breakout: 40, shareback: 15 },  // minutes
+  // Starting questions
+  questions: [
+    "What's one task you hesitated handing off to an agent, and what's stopping you?",
+    "What part of your work should stay human, no matter how good the tools get?"
+  ],
+  // Last slide: next event
+  upcoming: [
+    { title: "Cursor Meetup Philadelphia, December", date: "Thu Dec 17", url: "https://luma.com/cursor-8wr8" }
+  ],
+  // QR slide: the group page (QR is generated from this)
+  groupUrl: "https://proof-groups.vercel.app/",
+  // Newsletter sign-up QR on Stay in touch
+  newsletterUrl: "https://thehoomanloop.com/proof",
+  // Recap slide photos from the Oct 27 science fair. This slide is shown only in the room, so faces are OK.
+  // null keeps the labeled placeholder.
+  // Set a local path or URL to fill that frame with object-fit: cover.
+  // Order: the room, a demo table, a demo, the space.
+  // Recap photos left out of this public copy (they show attendees' faces).
+  // null keeps the labeled placeholder on the recap slide.
+  recapPhotos: [null, null, null, null],
+  // Share-back call-up: how many groups to step through if /api/state
+  // is blocked (no CORS) or does not list membership. Set this to
+  // tonight's live group count. Clamped to 1..20.
+  shareGroups: 8
+};
+</script>
+<script src="assets/vendor/qrcode.js"></script>
+<script src="assets/shapes.js"></script>
+<style>
+@font-face{font-family:"IN";src:url("assets/fonts/Inter.ttf") format("truetype");font-weight:100 900}
+@font-face{font-family:"FC";src:url("assets/fonts/FiraCode.ttf") format("truetype");font-weight:300 700}
+:root{--ink:#111111;--yellow:#FEF852;--white:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--ink)}
+body{font-family:"IN",system-ui,sans-serif;color:var(--white);-webkit-font-smoothing:antialiased}
+.viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.deck{width:1920px;height:1080px;position:relative;flex:0 0 auto;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--ink);padding:56px 96px 0;display:none;flex-direction:column}
+.slide.active{display:flex}
+
+/* chrome */
+.chrome{display:flex;align-items:center;gap:24px;height:72px;flex:0 0 auto}
+.chrome .wm{height:64px;width:auto;display:block}
+.pill{display:inline-flex;align-items:center;padding:8px 18px;border:2px solid var(--yellow);border-radius:999px;
+  font-family:"FC",monospace;font-weight:500;font-size:26px;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);line-height:1}
+.chrome .series{font-weight:800;font-size:34px;letter-spacing:-.03em}
+.chrome .kicker{margin-left:auto;font-family:"FC",monospace;font-size:26px;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow)}
+.footer{position:absolute;left:96px;right:96px;bottom:36px;height:40px;display:flex;align-items:center;gap:28px;
+  font-family:"FC",monospace;font-size:24px;letter-spacing:.06em;color:rgba(255,255,255,.75)}
+.footer .num{margin-left:auto}
+.footer img{height:26px;width:auto;opacity:.9;display:block}
+.body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding-bottom:110px;min-height:0}
+
+/* shared pieces */
+.card{background:var(--white);color:var(--ink);border:4px solid var(--ink);border-radius:20px;box-shadow:12px 12px 0 0 var(--yellow)}
+.card.k{box-shadow:12px 12px 0 0 #000;outline:3px solid var(--yellow);outline-offset:-1px}
+.h1{font-weight:800;font-size:120px;letter-spacing:-.03em;line-height:1}
+.h2{font-weight:800;font-size:72px;letter-spacing:-.035em;line-height:1}
+.label{font-family:"FC",monospace;font-weight:500;font-size:30px;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow)}
+.chip{display:inline-block;font-weight:700;font-size:40px;letter-spacing:-.01em;color:var(--ink);background:var(--yellow);
+  border:4px solid var(--ink);box-shadow:6px 6px 0 0 #000;outline:2px solid var(--yellow);padding:12px 24px;border-radius:12px}
+.chip.quiet{background:var(--white);outline-color:var(--white)}
+.yel{color:var(--yellow)}
+.ph{background:repeating-linear-gradient(45deg,#fffbd0 0 18px,#ffffff 18px 36px);outline:4px dashed #111;outline-offset:-12px}
+.ph-text{color:#111;font-family:"FC",monospace;font-weight:600}
+
+/* typography: keep last lines from ending on a single word */
+.card, .sub, .td, .gt, .bt, .s, .lede, .how, .pnote, .pmsg, .helper li, .helper li span, .rb, .wl, .n, .qt, .info .v, .info .v2, .sayname, .gmeta, .nlsub, .next li {
+  text-wrap: pretty;
+}
+.h1, .h2, .hero, .headline, .prompt-text, .rh, .bh, .th, .mega, .stage h3, .ph2, .sbreak .qt, .sqs .qt {
+  text-wrap: balance;
+}
+
+
+/* slide 1 */
+.s1 .body{align-items:center;text-align:center;padding-bottom:100px}
+.s1 .bigwm{width:560px;height:auto;display:block}
+.s1 .pill{margin-top:22px;font-size:32px}
+.s1 .hero{margin-top:26px;font-weight:800;font-size:110px;letter-spacing:-.045em;line-height:1}
+.s1 .meta{margin-top:20px;font-weight:600;font-size:48px;letter-spacing:-.015em}
+.s1 .meta .sep{color:var(--yellow);margin:0 18px}
+.s1 .row{margin-top:56px;display:flex;gap:48px;justify-content:center}
+.s1 .info{padding:24px 40px;text-align:left;min-width:640px}
+.s1 .info .t{font-family:"FC",monospace;font-size:26px;letter-spacing:.1em;text-transform:uppercase;color:#555}
+.s1 .info .v{margin-top:6px;font-weight:800;font-size:52px;letter-spacing:-.025em}
+.s1 .info .v2{font-weight:700;font-size:40px;margin-top:4px}
+
+/* slide 2 */
+.flow{display:flex;align-items:stretch;justify-content:center;margin-top:44px}
+.stage{flex:1;max-width:460px;padding:32px 24px 30px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.arrow{width:80px;flex:0 0 80px;display:flex;align-items:center;justify-content:center}
+.vis{height:120px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.dot{width:44px;height:44px;border-radius:50%;background:var(--ink)}
+.cl{display:flex;flex-direction:column;align-items:center;gap:12px}.cl .r{display:flex;gap:12px}.cl .dot{width:34px;height:34px}
+.room{width:160px;height:104px;border:4px solid var(--ink);border-radius:10px;background:var(--yellow);display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 14px;align-content:center;justify-items:center}
+.room .dot{width:16px;height:16px}
+.stage h3{font-weight:800;font-size:60px;letter-spacing:-.03em;line-height:1}
+.stage p{margin-top:8px;font-weight:500;font-size:38px}
+.stage .mins{margin-top:18px;font-family:"FC",monospace;font-weight:600;font-size:34px;background:var(--ink);color:var(--yellow);padding:8px 18px;border-radius:10px}
+.ros{margin-top:52px;display:flex;justify-content:center;gap:0;font-size:38px;font-weight:600}
+.ros .i{padding:0 30px;border-left:3px solid rgba(254,248,82,.5);display:flex;flex-direction:column;align-items:center}
+.ros .i:first-child{border-left:0}
+.ros .tm{font-family:"FC",monospace;color:var(--yellow);font-size:30px;font-weight:500}
+.s2 .top{display:flex;align-items:flex-end;justify-content:space-between}
+.s2 .chips{display:flex;gap:24px}
+
+/* slide 3 */
+.s3 .body{align-items:stretch}
+.prompt-card{margin-top:32px;flex:0 0 auto;height:640px;display:flex;align-items:center;justify-content:center;padding:60px 90px;text-align:center}
+.prompt-text{text-wrap:balance;font-weight:800;letter-spacing:-.035em;line-height:1.08;font-size:96px}
+
+/* timer slides */
+.t-wrap{display:grid;grid-template-columns:520px 1fr;gap:72px;align-items:center}
+.t-side .stage{max-width:none}
+.t-side .how{margin-top:40px;font-size:40px;font-weight:600;line-height:1.3}
+.t-side .how .yel{font-weight:800}
+.t-side .sayname{margin-top:22px;font-size:30px;font-weight:600;color:rgba(255,255,255,.72)}
+.t-side .sayname b{color:var(--white);font-weight:800}
+.footer .cue{margin-left:auto;font-family:"FC",monospace;font-size:20px;letter-spacing:.06em;color:rgba(255,255,255,.55);border:1.5px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 14px;display:flex;align-items:center;gap:10px}
+.footer .cue i{width:11px;height:11px;border-radius:50%;background:#ff4d4d;display:block}
+.footer .cue + .num{margin-left:0}
+.timer{padding:36px 40px 40px;display:flex;flex-direction:column;align-items:center;transition:background .6s,box-shadow .6s}
+.digits{font-family:"IN";font-weight:800;font-size:330px;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.tstatus{font-family:"FC",monospace;font-size:30px;letter-spacing:.1em;text-transform:uppercase;color:#555;height:40px;margin-top:6px}
+.controls{display:flex;gap:24px;margin-top:28px}
+.btn{font-family:"IN";font-weight:800;font-size:40px;padding:16px 40px;border:4px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--yellow);box-shadow:6px 6px 0 0 var(--yellow);cursor:pointer;outline:none}
+.btn.alt{background:var(--white);color:var(--ink);box-shadow:6px 6px 0 0 var(--ink)}
+.btn:focus-visible{outline:5px solid #2b6cff;outline-offset:4px}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.keys{margin-top:22px;font-family:"FC",monospace;font-size:24px;color:#555}
+.keys kbd{font-family:"FC",monospace;border:2px solid #111;border-radius:6px;padding:1px 9px;color:#111}
+.bar{width:100%;height:16px;border:3px solid var(--ink);border-radius:999px;margin-top:24px;overflow:hidden;background:#fff}
+.bar i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:left center}
+.timer.done{background:var(--yellow);box-shadow:12px 12px 0 0 var(--white);animation:breathe 2.4s ease-in-out infinite}
+.timer.done .tstatus{color:var(--ink)}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+@media (prefers-reduced-motion:reduce){.timer.done{animation:none}}
+
+/* slide 15: breakout timer (variant C) */
+.sbreak .prompts{display:flex;flex-direction:column;gap:24px;flex:1 1 auto;min-height:0}
+.sbreak .q{display:flex;align-items:center;gap:22px;padding:32px 44px;flex:1 1 auto;min-height:0;min-width:0}
+.sbreak .qn{font-family:"FC",monospace;font-weight:700;background:var(--ink);color:var(--yellow);padding:8px 16px;border-radius:12px;flex:0 0 auto;line-height:1;letter-spacing:.04em;font-size:38px}
+.sbreak .qt{font-weight:800;letter-spacing:-.035em;line-height:1.16;text-wrap:balance;min-width:0;font-size:82px}
+.sbreak .dock{margin-top:24px;flex:0 0 auto;padding:20px 32px;display:flex;flex-direction:row;align-items:center;gap:36px;min-width:0;overflow:visible}
+.sbreak .dock:has(.timer.done){background:var(--yellow);box-shadow:12px 12px 0 0 var(--white)}
+.sbreak .brief{margin:0;padding:0;flex:0 1 auto;display:grid;grid-template-columns:auto auto auto;grid-template-areas:"mark h mins" "mark p p";align-items:center;justify-content:start;column-gap:14px;row-gap:6px;min-width:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.sbreak .brief .mark{grid-area:mark;display:flex;align-items:center;justify-content:center;padding-right:2px}
+.sbreak .brief .pair{display:flex;gap:6px;align-items:center}
+.sbreak .brief .dot{width:20px;height:20px;border-radius:50%;background:var(--ink);display:block;flex:0 0 auto}
+.sbreak .brief h3{grid-area:h;font-weight:800;letter-spacing:-.03em;line-height:1.05;font-size:30px;white-space:nowrap}
+.sbreak .brief p{grid-area:p;margin-top:0;font-weight:500;line-height:1.25;color:#222;font-size:24px}
+.sbreak .brief .mins{grid-area:mins;display:inline-block;margin:0;font-family:"FC",monospace;font-weight:600;background:var(--ink);color:var(--yellow);padding:6px 14px;border-radius:10px;line-height:1;width:max-content;font-size:20px}
+.sbreak .timer{margin:0;padding:0;flex:1 1 auto;min-width:0;min-height:88px;overflow:visible;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:0 24px;background:transparent;border:0;border-radius:0;box-shadow:none;transition:none}
+.sbreak .timer.done{background:transparent;box-shadow:none;animation:none}
+.sbreak .digits{font-size:68px;flex:0 0 auto}
+.sbreak .tstatus{font-size:18px;margin:0;height:auto;width:auto;flex:0 0 auto;text-align:left}
+.sbreak .bar{margin:0;flex:1 1 auto;width:auto;min-width:120px;height:14px}
+.sbreak .controls{margin:0;flex:0 0 auto;gap:14px}
+.sbreak .btn{font-size:26px;padding:10px 24px;border-width:3px;border-radius:12px;box-shadow:4px 4px 0 0 var(--yellow)}
+.sbreak .btn.alt{box-shadow:4px 4px 0 0 var(--ink)}
+.sbreak .btn:active{transform:translate(2px,2px)}
+.sbreak .keys{display:none}
+
+
+/* what is proof. */
+.swp .lead{display:flex;align-items:flex-end;justify-content:space-between;gap:48px}
+.swp .h1{font-size:110px}
+.swp .lede{margin-top:22px;font-weight:600;font-size:44px;letter-spacing:-.02em;line-height:1.25;max-width:1320px}
+.swp .mascot{height:340px;width:auto;flex:0 0 auto;display:block;margin-bottom:-8px}
+.swp .pcrow{margin-top:56px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px}
+.swp .pc{padding:40px 44px;min-height:250px;display:flex;flex-direction:column;justify-content:center}
+.swp .pc .t{font-family:"FC",monospace;font-size:26px;letter-spacing:.1em;text-transform:uppercase;color:#555}
+.swp .pc .v{margin-top:12px;font-weight:800;font-size:64px;letter-spacing:-.03em;line-height:1.05}
+.swp .pc .s{margin-top:14px;font-weight:500;font-size:36px;line-height:1.3;color:#333}
+.swp .pc .prname{display:flex;align-items:baseline;gap:.4em;letter-spacing:-.03em;white-space:nowrap}
+.swp .pc .prname .pr-wm,.swp .pc .prname .pr-rd{display:inline-block}
+
+/* share-back call-up */
+.scall .body{align-items:center;justify-content:center;padding-bottom:96px}
+.scall .call{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:56px;align-items:center;width:100%}
+.scall .gvis{display:flex;flex-direction:column;align-items:center;text-align:center}
+.scall .gnum{font-family:"FC",monospace;font-weight:500;font-size:32px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
+.scall .glyph{margin-top:20px;padding:24px;background:#fff;display:flex;align-items:center;justify-content:center}
+.scall .glyph svg{width:400px;height:400px;display:block}
+.scall .gname{margin-top:24px;font-weight:800;font-size:80px;letter-spacing:-.04em;line-height:1}
+.scall .gmeta{margin-top:16px;font-weight:600;font-size:36px;color:rgba(255,255,255,.9)}
+.scall .gmeta .sep{color:var(--yellow);margin:0 14px;font-weight:700}
+.scall .helper{padding:36px 40px;text-align:left}
+.scall .helper .t{font-family:"FC",monospace;font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:#555;margin-bottom:8px}
+.scall .helper ul{list-style:none}
+.scall .helper li{font-weight:800;font-size:40px;letter-spacing:-.03em;line-height:1.15;padding:20px 0;border-bottom:3px solid #e6e6e6}
+.scall .helper li:last-child{border-bottom:0;padding-bottom:0}
+.scall .helper li span{display:block;margin-top:6px;font-weight:500;font-size:26px;letter-spacing:0;line-height:1.25;color:#333}
+.footer .gprogress{margin-left:auto;font-family:"FC",monospace;font-size:24px;letter-spacing:.06em;color:rgba(255,255,255,.75)}
+.footer .gprogress + .cue{margin-left:28px}
+@media (prefers-reduced-motion:reduce){.scall .glyph svg{transition:none}}
+
+/* who's in the room: Nov 17 only */
+.swho .body{justify-content:flex-start;padding-top:28px;padding-bottom:104px}
+.swho .h1{font-size:96px}
+.swho .panels{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px;height:580px;flex:0 0 auto}
+.swho .panel{padding:24px 40px 20px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.swho .pt{font-family:"FC",monospace;font-weight:600;font-size:30px;letter-spacing:.1em;text-transform:uppercase;color:#555}
+.swho .ph2{font-weight:800;font-size:52px;letter-spacing:-.035em;line-height:1;margin-top:6px}
+.swho .rows{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;margin-top:10px}
+.swho .wr{display:grid;grid-template-columns:minmax(0,1fr) 120px;grid-template-areas:"l p" "b p";column-gap:20px;align-items:center}
+.swho .wl{grid-area:l;font-weight:700;font-size:38px;letter-spacing:-.015em;line-height:1.1}
+.swho .wb{grid-area:b;height:22px;margin-top:6px;border:3px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}
+.swho .wb i{display:block;height:100%;background:var(--yellow);border-right:3px solid var(--ink)}
+.swho .wp{grid-area:p;font-weight:800;font-size:68px;letter-spacing:-.045em;text-align:right;line-height:1}
+.swho .wp small{font-size:34px;letter-spacing:0;margin-left:2px}
+.swho .wr.six{grid-template-columns:400px minmax(0,1fr) 110px;grid-template-areas:"l b p";column-gap:18px}
+.swho .wr.six .wl{font-size:30px;letter-spacing:-.02em;white-space:nowrap}
+.swho .wr.six .wb{margin-top:0;height:20px}
+.swho .wr.six .wp{font-size:50px}
+.swho .wr.six .wp small{font-size:28px}
+.swho .panel.dark{background:var(--ink);color:var(--white);box-shadow:12px 12px 0 0 #000;outline:3px solid var(--yellow);outline-offset:-1px}
+.swho .panel.dark .pt{color:var(--yellow)}
+.swho .panel.dark .wb{background:#2a2a2a;border-color:var(--yellow)}
+.swho .panel.dark .wb i{border-right-color:var(--yellow)}
+.swho .panel.dark .wp{color:var(--yellow)}
+.swho .strip{display:flex;gap:28px;margin-top:34px;align-items:center}
+.swho .strip .chip{font-size:34px;padding:10px 22px;white-space:nowrap}
+.swho .strip b{font-weight:800}
+.swho .note{margin-left:auto;white-space:nowrap;font-family:"FC",monospace;font-size:22px;letter-spacing:.04em;color:rgba(255,255,255,.6)}
+
+
+/* intro slide */
+.si .body{padding-bottom:76px}
+.si .h2{font-size:64px}
+.si .grid{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:352px 352px;gap:40px 48px}
+.si .card{padding:26px 36px;overflow:hidden;display:flex;flex-direction:column}
+.si .t{font-family:"FC",monospace;font-size:26px;letter-spacing:.1em;text-transform:uppercase;color:#555;margin-bottom:12px}
+.si ul{list-style:none}
+.si li{font-weight:600;font-size:38px;line-height:1.3}
+.si .ros2 li{display:flex;gap:22px}
+.si .ros2 .tm{font-family:"FC",monospace;font-weight:600;width:150px;flex:0 0 150px;font-size:32px;line-height:1.45}
+.si .menu li::before{content:"";display:inline-block;width:16px;height:16px;background:var(--ink);border-radius:50%;margin:0 18px 6px 0}
+.si li.phl{font-family:"FC",monospace;font-weight:600;background:#fffbd0;outline:3px dashed #111;outline-offset:2px;display:table;padding:0 10px;margin:6px 0 10px}
+.si .sp{display:flex;gap:24px;flex:1;align-items:center}
+.si .sp .tile{flex:1;height:150px;background:var(--ink);border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:8px 8px 0 0 var(--yellow);border:3px solid var(--ink)}
+.si .sp .tile{padding:0 18px;min-width:0}
+.si .sp .tile img{height:34px;width:auto;max-width:100%}
+.si .sp .tile img.cur{height:40px}
+.si .sp .tile span{color:#fff;font-weight:800;font-size:38px;letter-spacing:-.03em;white-space:nowrap}
+.si .ev{padding:6px 0}
+.si .ev .d{font-family:"FC",monospace;font-weight:600;font-size:30px;background:var(--ink);color:var(--yellow);display:inline-block;padding:4px 14px;border-radius:8px}
+.si .ev .n{font-weight:800;font-size:40px;letter-spacing:-.02em;line-height:1.15;margin-top:10px}
+.si .ev .u{font-weight:600;font-size:32px;margin-top:4px;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.si .ev.phe .n{font-family:"FC",monospace;font-size:32px;background:#fffbd0;outline:3px dashed #111;outline-offset:2px;display:table;padding:0 10px}
+
+/* QR slide */
+.sq .wrap{display:grid;grid-template-columns:1fr 680px;gap:88px;align-items:center}
+.sq .h1{font-size:132px}
+.sq .sub{margin-top:36px;font-weight:600;font-size:48px;line-height:1.25}
+.sq .url{margin-top:48px;display:inline-block;font-family:"FC",monospace;font-weight:600;font-size:44px;color:var(--yellow);border-bottom:4px solid var(--yellow);padding-bottom:6px;word-break:break-all}
+.sq .url.phu{color:#111;background:#fffbd0;border:0;outline:4px dashed var(--yellow);outline-offset:6px;padding:4px 16px}
+.sq .qrcard{width:680px;height:680px;padding:64px;position:relative;display:flex;align-items:center;justify-content:center}
+.sq .qrcard svg{width:100%;height:100%;display:block}
+.sq .ribbon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);background:var(--yellow);color:var(--ink);border:5px solid var(--ink);box-shadow:8px 8px 0 0 var(--ink);
+  font-family:"FC",monospace;font-weight:700;font-size:40px;letter-spacing:.06em;padding:14px 28px;white-space:nowrap;text-align:center;line-height:1.2}
+.sq .ribbon small{display:block;font-size:24px;font-weight:500;letter-spacing:.02em}
+.sq .phnote{margin-top:28px;font-family:"FC",monospace;font-size:26px;color:rgba(255,255,255,.7)}
+
+/* thanks slide (s7), slide 8 */
+.s7 .body{align-items:center;text-align:center}
+.s7 .h1{font-size:130px}
+.logos{margin-top:80px;display:flex;gap:56px;align-items:center;justify-content:center}
+.logo-tile{height:150px;min-width:420px;padding:0 48px;display:flex;align-items:center;justify-content:center;background:var(--ink);border:3px solid var(--white);border-radius:20px;box-shadow:10px 10px 0 0 var(--yellow)}
+.logo-tile img{height:56px;width:auto;display:block}
+.logo-tile img.cur{height:60px}
+.footer img.ih{height:34px;opacity:1}
+.ihl{gap:14px}
+.si .sp .tile img.ih{height:62px;max-width:none}
+.si .sp .tile.ihl span{font-size:30px}
+.logo-tile img.ih{height:96px}
+.logo-tile.ihl{gap:20px}
+.logos .logo-tile{width:460px;min-width:0;padding:0 32px}
+.indy{font-weight:800;font-size:56px;letter-spacing:-.03em;color:var(--white)}
+
+/* stay in touch */
+.s8 .h1{font-size:110px}
+.s8 .body{padding-top:28px}
+.s8 .grid{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) 700px;gap:48px;align-items:stretch;min-height:0;flex:1 1 auto}
+.s8 .col{display:flex;flex-direction:column;gap:32px;min-height:0}
+.s8 .col .card{flex:1;display:flex;flex-direction:column;justify-content:center}
+.s8 .card{padding:36px 48px}
+.s8 .card .t{font-family:"FC",monospace;font-size:26px;letter-spacing:.1em;text-transform:uppercase;color:#555}
+.s8 .card .v{margin-top:10px;font-weight:800;font-size:68px;letter-spacing:-.03em;line-height:1.05}
+.s8 .card .s{margin-top:14px;font-weight:500;font-size:34px;line-height:1.3}
+.s8 .nl{padding:28px 32px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:0}
+.s8 .nl .prname{display:flex;align-items:baseline;justify-content:center;gap:.4em;font-weight:800;font-size:60px;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.s8 .nl .prname .pr-wm,.s8 .nl .prname .pr-rd{display:inline-block}
+.s8 .nl .nlsub{margin-top:8px;font-weight:500;font-size:30px;color:#333}
+.s8 .nl .qrcard{margin-top:18px;flex:1 1 auto;min-height:0;width:auto;height:auto;max-width:min(520px,100%);max-height:100%;aspect-ratio:1;padding:28px;background:#fff;border:4px solid var(--ink);border-radius:16px;display:flex;align-items:center;justify-content:center;align-self:center;box-sizing:border-box}
+.s8 .nl .qrcard svg{width:100%;height:100%;display:block}
+.s8 .end{margin-top:72px;display:flex;align-items:center;gap:32px}
+.s8 .end img{height:110px;width:auto}
+
+/* welcome extras */
+.s1 .hero{font-size:150px}
+.s1 .info .pw{font-weight:500}
+/* how tonight works */
+.shw .body{justify-content:flex-start;padding-top:28px}
+.shw .hw{margin-top:56px}
+.runlist{padding:8px 72px 16px}
+.runlist .rr{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:36px 0;border-bottom:3px solid #e6e6e6;font-weight:700;font-size:64px;letter-spacing:-.03em}
+.runlist .rr:last-child{border-bottom:0}
+.runlist .rr i{font-weight:500;font-style:normal;color:#555}
+.runlist .m{font-family:"FC",monospace;font-weight:600;font-size:48px;white-space:nowrap}
+.runlist .rr.hot .m{background:var(--ink);color:var(--yellow);padding:6px 20px;border-radius:12px}
+.join .t{font-family:"FC",monospace;font-size:26px;letter-spacing:.1em;text-transform:uppercase;color:#555;margin-bottom:14px}
+/* sponsor slides */
+.ssp .spw{display:grid;grid-template-columns:1fr 760px;gap:80px;align-items:center}
+.ssp .splogo{height:84px;width:auto;display:block;margin-bottom:40px}
+.ssp .h1{font-size:110px}
+.ssp .sub{margin-top:28px;font-weight:600;font-size:48px;line-height:1.25;color:rgba(255,255,255,.9)}
+.ssp .cta{margin-top:44px;display:flex;align-items:center;gap:36px}
+.ssp .url{font-family:"FC",monospace;font-weight:600;font-size:40px;color:var(--yellow);border-bottom:4px solid var(--yellow);padding-bottom:4px}
+.spimg{padding:0;overflow:hidden;height:760px;display:flex;align-items:center;justify-content:center}
+.spimg img{display:block}
+.spimg.dark{background:#1b1913;border-color:var(--white);border-width:3px}
+.spimg.dark img{height:100%;width:auto}
+.spimg.photo img{width:100%;height:100%;object-fit:cover}
+.sih .spw{grid-template-columns:1fr 700px}
+.ihhead{display:flex;align-items:center;gap:32px}
+.ihhead img{height:150px;width:auto}
+.ihhead span{font-weight:800;font-size:120px;letter-spacing:-.045em;line-height:1}
+.sih .sub{margin-top:22px}
+.join{margin-top:40px;padding:28px 40px}
+.join .jr{font-size:33px;font-weight:500;line-height:1.45}
+.join code{font-family:"FC",monospace;font-weight:700;background:var(--yellow);padding:0 10px;border-radius:6px;border:2px solid var(--ink)}
+.join .was{text-decoration:line-through;text-decoration-thickness:4px;color:#777;margin-left:10px}
+.join .now{font-weight:800;background:var(--ink);color:var(--yellow);padding:0 12px;border-radius:8px;margin-left:6px}
+.join .jr.d{margin-top:6px}
+.join .dt{font-family:"FC",monospace;font-weight:700;display:inline-block;width:130px}
+.join i{font-style:normal;color:#555}
+.saw .body{align-items:center;text-align:center}
+.saw .splogo.aw{height:96px;margin-bottom:36px}
+.saw .h1{font-size:104px}
+.awint{margin-top:52px;padding:28px 40px;background:#fff}
+.awint img{height:250px;width:auto;display:block}
+.saw .cta{justify-content:center;margin-top:44px}
+
+/* cursor sponsor: what's new */
+.scur .spw{grid-template-columns:1fr 680px;gap:64px;align-items:center}
+.scur .splogo{height:48px;margin-bottom:32px}
+.scur .h1{font-size:100px}
+.scur .cta{margin-top:40px;gap:28px;flex-wrap:wrap}
+.scur .cta .chip{font-size:36px;padding:12px 22px}
+.scur .url{font-size:36px}
+.scur .spimg{height:700px}
+.scur .spimg.official{background:#e1e0db}
+.scur .spimg.official img{width:100%;height:100%;object-fit:contain}
+.sih .ihhead img{height:168px;width:auto}
+.scur .whatsnew{margin-top:48px;padding:28px 40px 24px}
+.scur .whatsnew .t{font-family:"FC",monospace;font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:#555;margin-bottom:8px}
+.scur .whatsnew .t .ap{letter-spacing:0;margin:0 -.15em}
+.scur .wi{padding:18px 0;border-bottom:3px solid #e6e6e6}
+.scur .wi:first-of-type{padding-top:8px}
+.scur .wi:last-child{border-bottom:0;padding-bottom:0}
+.scur .wh{font-weight:800;font-size:48px;letter-spacing:-.03em;line-height:1.15}
+/* what we heard tonight */
+.sheard .body{justify-content:flex-start;padding-top:28px;padding-bottom:100px}
+.sheard .h1{font-size:88px}
+.sheard .ins{margin-top:28px;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.sheard .pending{flex:1;display:flex;align-items:center;justify-content:center}
+.sheard .pcard{padding:48px 64px;display:flex;align-items:center;gap:36px;max-width:1320px}
+.sheard .pcard img{height:220px;width:auto;flex:0 0 auto;display:block}
+.sheard .pmsg{font-weight:800;font-size:56px;letter-spacing:-.03em;line-height:1.15}
+.sheard .pnote{margin-top:12px;font-weight:500;font-size:32px;color:#333;line-height:1.3}
+.sheard .headline{font-weight:700;font-size:36px;letter-spacing:-.03em;line-height:1.2;margin:0 0 0;max-width:1600px}
+.sheard .cols{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;flex:0 1 auto;align-items:start;min-height:0}
+.sheard .col{padding:24px 28px 22px;display:flex;flex-direction:column;min-height:0;min-width:0;align-self:start}
+.sheard .th{font-weight:800;font-size:40px;letter-spacing:-.03em;line-height:1.1}
+.sheard .td{margin-top:8px;font-weight:500;font-size:24px;line-height:1.3;color:#333}
+.sheard .grows{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.sheard .gchip{display:flex;align-items:flex-start;gap:12px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px 14px 10px 10px;max-width:100%}
+.sheard .gchip svg{width:44px;height:44px;flex:0 0 auto;display:block}
+.sheard .gchip .gn{font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.1}
+.sheard .gchip .gt{margin-top:4px;font-weight:500;font-size:22px;line-height:1.25;color:#333}
+.sheard .next{margin-top:auto;padding-top:22px;flex:0 0 auto}
+.sheard .next .t{font-family:"FC",monospace;font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);margin-bottom:10px}
+.sheard .next ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:12px 36px}
+.sheard .next li{font-weight:600;font-size:26px;line-height:1.25}
+.sheard .next li b{color:var(--yellow);margin-right:10px;font-family:"FC",monospace}
+
+/* thank you (slide 19) */
+.sthanks{isolation:isolate}
+.sthanks canvas.confetti{position:absolute;inset:0;width:1920px;height:1080px;z-index:0;pointer-events:none;clip-path:inset(140px 0 0 0)}
+.sthanks .chrome,.sthanks .body,.sthanks .footer{position:relative;z-index:5}
+.sthanks .chrome{background:var(--ink)}
+.sthanks .series{text-shadow:0 0 16px #111}
+.sthanks .body{align-items:center;justify-content:center;text-align:center;padding-bottom:110px}
+.sthanks .h1{font-size:200px;letter-spacing:-.05em;line-height:.9;text-shadow:0 2px 0 #111,0 0 22px #111,0 0 48px #111}
+.sthanks .sub{margin-top:36px;font-weight:600;font-size:40px;letter-spacing:-.02em;line-height:1.25;max-width:1400px;text-shadow:0 1px 0 #111,0 0 16px #111,0 0 32px #111}
+.sthanks .footer{text-shadow:0 0 16px #111}
+@media (prefers-reduced-motion:reduce){
+  .sthanks canvas.confetti{opacity:.85}
+}
+
+/* think pair share */
+.stps .body{align-items:flex-start}
+.stps .mega{font-weight:800;font-size:200px;letter-spacing:-.05em;line-height:.95}
+.stps .sub{margin-top:40px;font-weight:600;font-size:60px;line-height:1.2;max-width:1720px}
+.stps .flow2{margin-top:64px;display:flex;gap:28px}
+/* rules */
+.srl .g2{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.srl .rc{padding:44px 52px;min-height:420px}
+.srl .rn{font-family:"FC",monospace;font-weight:700;font-size:34px;background:var(--ink);color:var(--yellow);display:inline-block;padding:4px 18px;border-radius:10px}
+.srl .rh{margin-top:24px;font-weight:800;font-size:96px;letter-spacing:-.04em;line-height:1}
+.srl .rb{margin-top:24px;font-weight:500;font-size:42px;line-height:1.3}
+/* questions */
+.sqs .sub,.sbb .sub{margin-top:24px;font-weight:600;font-size:48px;color:rgba(255,255,255,.9)}
+.sqs .qs{margin-top:52px;display:flex;flex-direction:column;gap:40px}
+.sqs .q{display:flex;align-items:center;gap:40px;padding:36px 48px;min-height:200px}
+.sqs .q .qn{font-family:"FC",monospace;font-weight:700;font-size:44px;background:var(--ink);color:var(--yellow);padding:6px 20px;border-radius:12px;flex:0 0 auto}
+.sqs .q .qt{font-weight:800;font-size:60px;letter-spacing:-.03em;line-height:1.15}
+.sqs .q.ph .qt{font-family:"FC",monospace;font-weight:600;font-size:52px}
+.sqs .sqs-head{display:flex;align-items:center;gap:40px}
+.sqs .sqs-head .h1{flex:0 1 auto}
+.sqs .think-mark{flex:0 0 auto;padding:16px 26px 14px}
+.sqs .think-mark .vis{height:auto;margin-bottom:10px}
+.sqs .think-mark h3{font-weight:800;font-size:32px;letter-spacing:-.03em;line-height:1}
+/* opt-c fit: thinner strip, tighter stack, room for long questions */
+.sqs.opt-c .body{justify-content:safe center}
+.sqs.opt-c .steps{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sqs.opt-c .step{display:flex;align-items:center;gap:12px;padding:8px 20px 8px 14px;border-radius:14px;border:3px solid rgba(254,248,82,.28);background:rgba(255,255,255,.04);color:rgba(255,255,255,.62)}
+.sqs.opt-c .step .mark{display:flex;align-items:center;justify-content:center;height:32px}
+.sqs.opt-c .step .dot{width:16px;height:16px;border-radius:50%;background:rgba(254,248,82,.75)}
+.sqs.opt-c .step .pair{display:flex;gap:5px}
+.sqs.opt-c .step .grp{display:flex;flex-direction:column;align-items:center;gap:4px}
+.sqs.opt-c .step .grp .r{display:flex;gap:4px}
+.sqs.opt-c .step .grp .dot{width:11px;height:11px}
+.sqs.opt-c .step .nm{font-weight:800;font-size:26px;letter-spacing:-.03em;line-height:1}
+.sqs.opt-c .step.on{background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 0 var(--yellow)}
+.sqs.opt-c .step.on .dot{background:#111}
+.sqs.opt-c .rail{width:32px;height:3px;background:rgba(254,248,82,.35);flex:0 0 32px;border-radius:2px}
+.sqs.opt-c .h1{font-size:104px}
+.sqs.opt-c .sub{margin-top:16px;font-size:40px}
+.sqs.opt-c .qs{margin-top:24px;gap:20px}
+.sqs.opt-c .q{min-height:140px;padding:24px 36px;gap:28px;align-items:center}
+.sqs.opt-c .q .qn{font-size:36px;padding:5px 16px}
+.sqs.opt-c .q .qt{font-size:52px;letter-spacing:-.03em;line-height:1.2}
+/* bring back */
+.sbb .body{justify-content:flex-start;padding-top:28px}
+.sbb .bb{margin-top:56px;display:flex;flex-direction:column;gap:36px}
+.sbb .bi{display:flex;align-items:center;gap:40px;padding:30px 48px}
+.sbb .ic{font-size:84px;line-height:1;flex:0 0 auto}
+.sbb .bh{font-weight:800;font-size:60px;letter-spacing:-.03em;line-height:1.05}
+.sbb .bt{margin-top:8px;font-weight:500;font-size:40px;line-height:1.3;color:#333}
+.sq .roomrow{margin-top:44px;display:flex;align-items:center;gap:28px}
+.sq .roombtn{font-family:"IN";font-weight:800;font-size:36px;text-decoration:none;color:var(--ink);background:var(--yellow);border:4px solid var(--ink);outline:3px solid var(--yellow);border-radius:14px;padding:14px 30px;box-shadow:6px 6px 0 0 #000}
+.sq .roombtn:active{transform:translate(3px,3px);box-shadow:none}
+.sq .roomhint{font-family:"FC",monospace;font-size:26px;color:rgba(255,255,255,.75)}
+.sq .roomhint kbd{font-family:"FC",monospace;border:2px solid rgba(255,255,255,.75);border-radius:6px;padding:1px 9px;color:#fff}
+
+/* science fair recap */
+.srecap .body{justify-content:flex-start;padding-top:28px}
+.srecap .h1{font-size:96px;white-space:nowrap}
+.srecap .when{margin-top:24px;font-weight:600;font-size:40px;letter-spacing:-.015em}
+.srecap .when .sep{color:var(--yellow);margin:0 14px;font-weight:700}
+.srecap .rgrid{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:32px 36px;flex:1 1 auto;min-height:0}
+.srecap .rph{margin:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:28px 32px;background:repeating-linear-gradient(45deg,#fffbd0 0 18px,#ffffff 18px 36px);min-height:0}
+.srecap .rph figcaption{color:#111;font-family:"FC",monospace;font-weight:600;font-size:26px;text-align:center;line-height:1.35;max-width:92%}
+.srecap .rph.has-photo{background:#111;padding:0}
+.srecap .rph.has-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.srecap .rph.has-photo figcaption{display:none}
+
+</style>
+</head>
+<body>
+<div class="viewport"><div class="deck" id="deck">
+
+<!-- 1 WELCOME -->
+<section class="slide s1">
+  <div class="body">
+    <img class="bigwm" src="assets/wordmark-night.png" alt="proof.">
+    <div class="pill">Night</div>
+    <div class="hero">Welcome<span class="yel">!</span></div>
+    <div class="meta">We'll get started at <span class="yel">6:30pm</span></div>
+    <div class="row">
+      <div class="card info ph"><div class="t ph-text">Wifi</div><div class="v ph-text" data-cfg="wifiName"></div><div class="v2 ph-text"><span class="pw">Password:</span> <span data-cfg="wifiPassword"></span></div></div>
+      <div class="card info"><div class="t">Cursor Philly</div><div class="v">cursorphilly.com</div><div class="v2">Tue Nov 17 · Indy Hall</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Cursor Community</span><img class="ih" src="assets/indyhall-logo-white.png" alt="Indy Hall"><img src="assets/cursor-logo-white.svg" alt="Cursor"><img src="assets/aweber-logo-white.png" alt="AWeber"><span class="num"></span></div>
+</section>
+
+<!-- 2 WHAT IS PROOF. -->
+<section class="slide swp">
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="pill">Night</span><span class="series">Cursor Philly</span><span class="kicker">proof.</span></div>
+  <div class="body">
+    <div class="lead">
+      <div>
+        <div class="h1">What is <span class="yel">proof.</span>?</div>
+        <div class="lede">A Philadelphia community for builders and business owners.</div>
+      </div>
+      <img class="mascot" src="assets/mascot.svg" alt="">
+    </div>
+    <div class="pcrow">
+      <div class="card pc"><div class="v">Nights</div><div class="s">Like Cursor Philly</div></div>
+      <div class="card pc"><div class="v">Workshops</div><div class="s">Hands-on sessions</div></div>
+      <div class="card pc"><div class="v prname"><span class="pr-wm">proof.</span><span class="pr-rd">read</span></div><div class="s">Our newsletter</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Cursor Community</span><span class="num"></span></div>
+</section>
+
+<!-- 3 WHO'S IN THE ROOM -->
+<section class="slide swho">
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="pill">Night</span><span class="series">Cursor Philly</span><span class="kicker">Who's here</span></div>
+  <div class="body">
+    <div class="h1">Who's in the <span class="yel">room?</span></div>
+    <div class="panels">
+      <div class="card panel">
+        <div class="pt">Why they're here</div>
+        <div class="ph2">What people hope to get</div>
+        <div class="rows">
+        <div class="wr"><div class="wl">Meet people</div><div class="wb"><i style="width:100.0%"></i></div><div class="wp">70<small>%</small></div></div>
+        <div class="wr"><div class="wl">Learn Cursor and AI tools</div><div class="wb"><i style="width:64.9%"></i></div><div class="wp">45<small>%</small></div></div>
+        <div class="wr"><div class="wl">Ideas and inspiration</div><div class="wb"><i style="width:28.7%"></i></div><div class="wp">20<small>%</small></div></div>
+        <div class="wr"><div class="wl">Agents and AI workflows</div><div class="wb"><i style="width:16.2%"></i></div><div class="wp">11<small>%</small></div></div>
+        </div>
+      </div>
+      <div class="card panel dark">
+        <div class="pt">What they do</div>
+        <div class="ph2">Roles in the room</div>
+        <div class="rows">
+        <div class="wr six"><div class="wl">Developers &amp; engineers</div><div class="wb"><i style="width:100.0%"></i></div><div class="wp">30<small>%</small></div></div>
+        <div class="wr six"><div class="wl">Founders &amp; owners</div><div class="wb"><i style="width:88.8%"></i></div><div class="wp">26<small>%</small></div></div>
+        <div class="wr six"><div class="wl">Students</div><div class="wb"><i style="width:44.4%"></i></div><div class="wp">13<small>%</small></div></div>
+        <div class="wr six"><div class="wl">Data, AI &amp; science</div><div class="wb"><i style="width:33.2%"></i></div><div class="wp">10<small>%</small></div></div>
+        <div class="wr six"><div class="wl">Business, sales &amp; marketing</div><div class="wb"><i style="width:22.4%"></i></div><div class="wp">7<small>%</small></div></div>
+        <div class="wr six"><div class="wl">Designers &amp; creatives</div><div class="wb"><i style="width:19.3%"></i></div><div class="wp">6<small>%</small></div></div>
+        <div class="wr six"><div class="wl">Product &amp; project managers</div><div class="wb"><i style="width:13.9%"></i></div><div class="wp">4<small>%</small></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="strip">
+      <span class="chip"><b>170</b> registered</span>
+      <span class="chip quiet"><b>53%</b> back again</span>
+      <span class="chip quiet"><b>44%</b> use Cursor regularly</span>
+      <span class="note">From Nov 17 Luma sign-up answers. Counts only.</span>
+    </div>
+  </div>
+  <div class="footer"><span>Cursor Community</span><span class="num"></span></div>
+</section>
+
+<!-- 4 HOW TONIGHT WORKS -->
+<section class="slide shw">
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="pill">Night</span><span class="series">Cursor Philly</span><span class="kicker">Tonight</span></div>
+  <div class="body">
+    <div class="h1">How tonight <span class="yel">works.</span></div>
+    <div class="hw">
+      <div class="card runlist">
+        <div class="rr"><span class="n">Announcements</span><span class="m">10 min</span></div>
+        <div class="rr hot"><span class="n">Breakout</span><span class="m">40 min</span></div>
+        <div class="rr hot"><span class="n">Share back</span><span class="m">2 min each</span></div>
+        <div class="rr"><span class="n">Hang: keep the conversation going</span><span class="m">Open</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Cursor Community</span><span class="num"></span></div>
+</section>
+
+<!-- 5 SPONSOR: INDY HALL -->
+<section class="slide ssp sih">
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="pill">Night</span><span class="series">Cursor Philly</span><span class="kicker">Thanks to</span></div>
+  <div class="body"><div class="spw">
+    <div class="spl">
+      <div class="ihhead"><img src="assets/indyhall-logo.png" alt="Indy Hall"><span>Indy Hall</span></div>
+      <div class="sub">Special thanks for their space!</div>
+      <div class="card join">
+        <div class="t">How to join</div>
+        <div class="jr"><b>Clubhouse Card</b>, 5-day punch card</div>
+        <div class="jr">Cursor Philly code: <code>cursorphilly</code> <span class="was">$149</span> <span class="now">$99</span></div>
+        <div class="jr d"><span class="dt">Dec 2</span>After Hours co-working <i>(First Wednesdays)</i></div>
+        <div class="jr d"><span class="dt">Dec 4</span>Pay What You Wish Coworking <i>(First Fridays)</i></div>
+      </div>
+    </div>
+    <div class="card spimg photo"><img src="assets/canva/indyhall-photos.jpg" alt="Indy Hall space"></div>
+  </div></div>
+  <div class="footer"><span>Cursor Community</span><span class="num"></span></div>
+</section>
+
+<!-- 6 SPONSOR: CURSOR -->
+<section class="slide ssp scur">
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="series">Cursor Philly</span><span class="kicker">Thanks to</span></div>
+  <div class="body"><div class="spw">
+    <div class="spl">
+      <img class="splogo cur" src="assets/cursor-lockup-light.svg" alt="Cursor">
+      <div class="h1">Build from <span class="yel">anywhere.</span></div>
+      <div class="cta"><span class="chip">Download the app ↗</span><span class="url">cursor.com/mobile</span></div>
+      <div class="card whatsnew">
+        <div class="t">What<span class="ap">’</span>s new</div>
+        <div class="wi"><div class="wh">Live apps</div></div>
+        <div class="wi"><div class="wh">Grok Bot 1.0</div></div>
+        <div class="wi"><div class="wh">Voice chat with agents</div></div>
+      </div>
+    </div>
+    <div class="card spimg official"><img src="assets/cursor-mobile.jpg" alt="Cursor for iOS: an agent finishes a task and returns a walkthrough demo"></div>
+  </div></div>
+  <div class="footer"><span>Cursor Community</span><span class="num"></span></div>
+</section>
+
+<!-- 7 SPONSOR: AWEBER -->
+<section class="slide ssp saw">
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="pill">Night</span><span class="series">Cursor Philly</span><span class="kicker">Thanks to</span></div>
+  <div class="body">
+    <img class="splogo aw" src="assets/aweber-logo-white.png" alt="AWeber">
+    <div class="h1">Integrates with <span class="yel">your businesses.</span></div>
+    <div class="sub">A Philadelphia company. Connects to 750+ tools you already use.</div>
+    <div class="card awint"><img src="assets/canva/aweber-integrations.png" alt="PayPal, Shopify, WordPress, Facebook, Zapier"></div>
+    <div class="cta"><span class="url">aweber.com</span></div>
+  </div>
+  <div class="footer"><span>Cursor Community</span><span class="num"></span></div>
+</section>
+
+<!-- 8 THANKS (after sponsor slides) -->
+<section class="slide s7">
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="pill">Night</span><span class="series">Cursor Philly</span></div>
+  <div class="body">
+    <div class="h1">Thanks to Indy Hall,<br>Cursor and <span class="yel">AWeber.</span></div>
+    <div class="logos">
+      <div class="logo-tile ihl"><img class="ih" src="assets/indyhall-logo-white.png" alt=""><span class="indy">Indy Hall</span></div>
+      <div class="logo-tile"><img class="cur" src="assets/cursor-lockup-light.svg" alt="Cursor"></div>
+      <div class="logo-tile"><img src="assets/aweber-logo-white.png" alt="AWeber"></div>
+    </div>
+  </div>
+  <div class="footer"><span>Cursor Community</span><span class="num"></span></div>
+</section>
+
+<!-- 9 SCIENCE FAIR RECAP -->
+<section class="slide srecap">
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="pill">Night</span><span class="series">Cursor Philly</span><span class="kicker">Last time</span></div>
+  <div class="body">
+    <div class="h1">Last time: the <span class="yel">science fair.</span></div>
+    <div class="when">Oct 27<span class="sep">·</span>Indy Hall</div>
+    <div class="rgrid" id="recapGrid">
+      <figure class="card rph" data-recap="0"><figcaption>The room</figcaption></figure>
+      <figure class="card rph" data-recap="1"><figcaption>A demo table</figcaption></figure>
+      <figure class="card rph" data-recap="2"><figcaption>A demo</figcaption></figure>
+      <figure class="card rph" data-recap="3"><figcaption>The space</figcaption></figure>
+    </div>
+  </div>
+  <div class="footer"><span>Cursor Community</span><span class="num"></span></div>
+</section>
+
+<!-- 10 THINK PAIR SHARE -->
+<section class="slide stps">
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="pill">Night</span><span class="series">Cursor Philly</span><span class="kicker">The format</span></div>
+  <div class="body">
+    <div class="mega">Think. Pair. <span class="yel">Share.</span></div>
+    <div class="sub">A peer-to-peer learning event for builders using AI tools.</div>
+    <div class="flow2">
+      <span class="chip">Breakout · 40 min</span><span class="chip quiet">Share back · 2 min each</span>
+    </div>
+  </div>
+  <div class="footer"><span>cursorphilly.com</span><span class="num"></span></div>
+</section>
+
+<!-- 11 RULES -->
+<section class="slide srl">
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="pill">Night</span><span class="series">Cursor Philly</span><span class="kicker">House rules</span></div>
+  <div class="body">
+    <div class="h1">Our <span class="yel">2</span> rules.</div>
+    <div class="g2">
+      <div class="card rc"><div class="rn">1</div><div class="rh">Be nice.</div><div class="rb">Our community includes individuals from various disciplines and experience levels, so please be kind and supportive.</div></div>
+      <div class="card rc"><div class="rn">2</div><div class="rh">Be curious.</div><div class="rb">Ask questions. Learning together makes us all better.</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>cursorphilly.com</span><span class="num"></span></div>
+</section>
+
+<!-- 12 STARTING QUESTIONS -->
+<section class="slide sqs opt-c">
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="pill">Night</span><span class="series">Cursor Philly</span><span class="kicker">Breakout</span></div>
+  <div class="body">
+    <div class="steps" aria-label="Think, then Pair, then Share. You are on Think.">
+      <div class="step on"><div class="mark"><div class="dot"></div></div><span class="nm">Think</span></div>
+      <div class="rail" aria-hidden="true"></div>
+      <div class="step"><div class="mark"><div class="pair"><div class="dot"></div><div class="dot"></div></div></div><span class="nm">Pair</span></div>
+      <div class="rail" aria-hidden="true"></div>
+      <div class="step"><div class="mark"><div class="grp"><div class="r"><div class="dot"></div><div class="dot"></div></div><div class="r"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div></div><span class="nm">Share</span></div>
+    </div>
+    <div class="h1">Your starting <span class="yel">questions.</span></div>
+    <div class="sub">Start with these and let the conversations flow.</div>
+    <div class="qs" id="qList"></div>
+  </div>
+  <div class="footer"><span>cursorphilly.com</span><span class="num"></span></div>
+</section>
+
+<!-- 13 BRING BACK -->
+<section class="slide sbb">
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="pill">Night</span><span class="series">Cursor Philly</span><span class="kicker">For share back</span></div>
+  <div class="body">
+    <div class="h1">Here's what to <span class="yel">bring back.</span></div>
+    <div class="bb">
+      <div class="card bi"><div class="ic">🏆</div><div><div class="bh">Best insight.</div><div class="bt">Something the group learned or&nbsp;realized during the discussion.</div></div></div>
+      <div class="card bi"><div class="ic">🤔</div><div><div class="bh">Open challenge.</div><div class="bt">A question nobody could fully&nbsp;answer.</div></div></div>
+      <div class="card bi"><div class="ic">🔮</div><div><div class="bh">One idea.</div><div class="bt">A tool, workflow, or prompt worth trying next&nbsp;week.</div></div></div>
+    </div>
+  </div>
+  <div class="footer"><span>cursorphilly.com</span><span class="num"></span></div>
+</section>
+
+<!-- 14 QR / GROUP PAGE -->
+<section class="slide sq">
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="pill">Night</span><span class="series">Cursor Philly</span><span class="kicker">Before the breakout</span></div>
+  <div class="body"><div class="wrap">
+    <div>
+      <div class="h1">Scan to get <span class="yel">your group.</span></div>
+      <div class="sub">Find the others in your group.<br>Your group's icon shows on your phone.</div>
+      <div class="url" id="groupUrlText"></div>
+      <div class="phnote" id="qrNote"></div>
+      <div class="roomrow"><a class="roombtn" href="https://proof-groups.vercel.app/room" target="_blank" rel="noopener">Open room screen ↗</a><span class="roomhint">or press <kbd>R</kbd></span></div>
+    </div>
+    <div class="card qrcard" id="qrCard"></div>
+  </div></div>
+  <div class="footer"><span>Cursor Community</span><span class="num"></span></div>
+</section>
+
+<!-- 15 BREAKOUT TIMER -->
+<section class="slide sbreak">
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="pill">Night</span><span class="series">Cursor Philly</span><span class="kicker">Step 1 of 2</span></div>
+  <div class="body">
+    <div class="prompts">
+      <div class="card q" data-prompt="0"><span class="qn"></span><div class="qt"></div></div>
+      <div class="card q" data-prompt="1"><span class="qn"></span><div class="qt"></div></div>
+    </div>
+    <div class="card dock">
+      <div class="brief">
+        <div class="mark" aria-hidden="true" title="Pair"><div class="pair"><div class="dot"></div><div class="dot"></div></div></div>
+        <h3>Breakout with your group</h3>
+        <p>Pick a timekeeper and a sharer.</p>
+        <span class="mins">40 min</span>
+      </div>
+      <div class="timer" data-timer="breakout"></div>
+    </div>
+  </div>
+  <div class="footer"><span>Cursor Community</span><span class="num"></span></div>
+</section>
+
+<!-- 16 SHARE BACK CALL UP -->
+<section class="slide scall" id="shareCall">
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="pill">Night</span><span class="series">Cursor Philly</span><span class="kicker">Step 2 of 2</span></div>
+  <div class="body">
+    <div class="call">
+      <div class="gvis">
+        <div class="gnum" id="shareGroupNum">Group 1</div>
+        <div class="card glyph" id="shareGlyph"></div>
+        <div class="gname" id="shareGroupName"></div>
+        <div class="gmeta"><span>Share back</span><span class="sep">·</span><span>1 speaker, about 2 min</span></div>
+      </div>
+      <div class="card helper">
+        <div class="t">Share back about</div>
+        <ul>
+          <li>Best insight<span>Something the group learned or&nbsp;realized</span></li>
+          <li>Open challenge<span>A question nobody could fully&nbsp;answer</span></li>
+          <li>One idea<span>A tool, workflow, or prompt to&nbsp;try</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Cursor Community</span><span class="gprogress" id="shareProgress"></span><span class="cue" title="Presenter cue"><i></i>start Granola</span><span class="num"></span></div>
+</section>
+
+<!-- 17 WHAT'S NEXT -->
+<section class="slide s8">
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="pill">Night</span><span class="series">Cursor Philly</span><span class="kicker">What's next</span></div>
+  <div class="body">
+    <div class="h1">Stay in touch.</div>
+    <div class="grid">
+      <div class="col">
+        <div class="card"><div class="t">Next up</div><div class="v" id="nextDate"></div><div class="s" id="nextInfo"></div></div>
+        <div class="card"><div class="t">Tonight on Luma</div><div class="v">luma.com/<br>cursor-acqy</div><div class="s">Swap contacts with your&nbsp;group. <b>cursorphilly.com</b></div></div>
+      </div>
+      <div class="card nl">
+        <div class="prname"><span class="pr-wm">proof.</span><span class="pr-rd">read</span></div>
+        <div class="nlsub">Our newsletter</div>
+        <div class="qrcard" id="nlQr" role="img" aria-label="QR code for the proof. read newsletter"></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Cursor Community</span><img class="ih" src="assets/indyhall-logo-white.png" alt="Indy Hall"><img src="assets/cursor-logo-white.svg" alt="Cursor"><img src="assets/aweber-logo-white.png" alt="AWeber"><span class="num"></span></div>
+</section>
+
+<!-- 18 WHAT WE HEARD -->
+<section class="slide sheard">
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="pill">Night</span><span class="series">Cursor Philly</span><span class="kicker">Tonight</span></div>
+  <div class="body">
+    <div class="h1">What we <span class="yel">heard</span> tonight.</div>
+    <div class="ins pending" id="insightsRoot"></div>
+  </div>
+  <div class="footer"><span>Cursor Community</span><span class="num"></span></div>
+</section>
+
+<!-- 19 THANK YOU -->
+<section class="slide sthanks">
+  <canvas class="confetti" id="thanksConfetti" width="1920" height="1080"></canvas>
+  <div class="chrome"><img class="wm" src="assets/wordmark-night.png" alt="proof."><span class="pill">Night</span><span class="series">Cursor Philly</span></div>
+  <div class="body">
+    <div class="h1">Thank <span class="yel">you.</span></div>
+    <div class="sub">Thanks to Indy Hall, Cursor, and AWeber.</div>
+  </div>
+  <div class="footer"><span>Cursor Community</span><span class="num"></span></div>
+</section>
+
+</div></div>
+
+<script>
+(function(){
+  const C = window.DECK_CONFIG;
+  document.querySelectorAll('[data-cfg]').forEach(el => { el.textContent = C[el.dataset.cfg]; });
+  // drop placeholder styling once a real value is in
+  document.querySelectorAll('.ph').forEach(card => {
+    const vals = [...card.querySelectorAll('[data-cfg]')].map(e => e.textContent);
+    if (vals.every(v => !/^\[.*\]$/.test(v.trim()))) card.classList.remove('ph');
+  });
+
+  const deck = document.getElementById('deck');
+  const slides = [...document.querySelectorAll('.slide')];
+  slides.forEach((s,i) => { const n = s.querySelector('.num'); if (n) n.textContent = (i+1) + ' / ' + slides.length; });
+
+  function fit(){ const s = Math.min(innerWidth/1920, innerHeight/1080); deck.style.transform = 'scale(' + s + ')'; }
+  addEventListener('resize', fit); fit();
+
+  // ---- intro lists, next-up, QR ----
+  const isPh = v => /^\s*\[.*\]\s*$/.test(String(v||''));
+  const host = u => String(u||'').replace(/^https?:\/\//,'').replace(/\/$/,'');
+  const esc = v => String(v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  (C.recapPhotos || []).forEach((src, i) => {
+    if (!src) return;
+    const fig = document.querySelector('[data-recap="' + i + '"]');
+    if (!fig) return;
+    const img = document.createElement('img');
+    img.src = src;
+    const cap = fig.querySelector('figcaption');
+    img.alt = cap ? cap.textContent : '';
+    fig.classList.add('has-photo');
+    fig.insertBefore(img, fig.firstChild);
+  });
+  document.getElementById('qList').innerHTML = (C.questions||[]).map((q,i) => '<div class="card q' + (isPh(q)?' ph':'') + '"><span class="qn">Q' + (i+1) + '</span><div class="qt">' + esc(q) + '</div></div>').join('');
+  document.querySelectorAll('.sbreak [data-prompt]').forEach(el => {
+    const i = parseInt(el.dataset.prompt, 10);
+    const q = (C.questions || [])[i];
+    if (!q) { el.hidden = true; return; }
+    const qn = el.querySelector('.qn');
+    const qt = el.querySelector('.qt');
+    if (qn) qn.textContent = 'Q' + (i + 1);
+    if (qt) qt.textContent = q;
+  });
+  const breakoutMins = (C.timers && C.timers.breakout) || 40;
+  document.querySelectorAll('.sbreak .brief .mins').forEach(el => { el.textContent = breakoutMins + ' min'; });
+  const nx = (C.upcoming||[]).find(e => !isPh(e.title));
+  document.getElementById('nextDate').textContent = nx ? (nx.date || 'Date coming soon.') : 'Date coming soon.';
+  document.getElementById('nextInfo').innerHTML = nx ? esc(nx.title) + (nx.url ? '<br><b>' + esc(host(nx.url)) + '</b>' : '') : 'Thanks for coming tonight.';
+
+  function renderQr(card, url, label){
+    if (!card) return;
+    const ph = !url || isPh(url);
+    try {
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+      const q = qrcode(0, 'M'); q.addData(url || ' '); q.make();
+      const n = q.getModuleCount(); let d = '';
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+      card.innerHTML = '<svg viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges" role="img" aria-label="QR code for ' + esc(label || url) + '"><rect width="' + n + '" height="' + n + '" fill="#fff"/><path d="' + d + '" fill="#111"/></svg>' +
+        (ph ? '<div class="ribbon">PLACEHOLDER QR<small>not a real link yet</small></div>' : '');
+    } catch (err) { card.innerHTML = '<div class="ribbon">QR failed: ' + esc(err.message) + '</div>'; }
+  }
+  (function(){
+    const url = C.groupUrl || '', ph = isPh(url);
+    const ut = document.getElementById('groupUrlText'); ut.textContent = ph ? url : host(url); ut.classList.toggle('phu', ph);
+    document.getElementById('qrNote').textContent = ph ? 'Placeholder: set groupUrl in DECK_CONFIG and the QR updates.' : '';
+    renderQr(document.getElementById('qrCard'), url, url);
+    renderQr(document.getElementById('nlQr'), C.newsletterUrl, 'proof. read newsletter');
+  })();
+
+  // ---- timers ----
+  const fmt = ms => { const s = Math.ceil(Math.max(0,ms)/1000); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); };
+  const timers = {};
+  document.querySelectorAll('[data-timer]').forEach(box => {
+    const key = box.dataset.timer, total = C.timers[key]*60000;
+    box.innerHTML = '<div class="digits" role="timer" aria-live="off"></div><div class="tstatus" aria-live="polite"></div>' +
+      '<div class="bar"><i></i></div>' +
+      '<div class="controls"><button class="btn" data-act="toggle">Start</button><button class="btn alt" data-act="reset">Reset</button></div>' +
+      '<div class="keys"><kbd>Space</kbd> start / pause &nbsp; <kbd>R</kbd> reset</div>';
+    const d = box.querySelector('.digits'), st = box.querySelector('.tstatus'), bar = box.querySelector('.bar i'), tb = box.querySelector('[data-act=toggle]');
+    const T = { remaining: total, running: false, end: 0, raf: 0 };
+    function render(){
+      d.textContent = fmt(T.remaining);
+      bar.style.transform = 'scaleX(' + (T.remaining/total) + ')';
+      const done = T.remaining <= 0;
+      box.classList.toggle('done', done);
+      st.textContent = done ? "Time's up" : T.running ? 'Running' : (T.remaining === total ? 'Ready' : 'Paused');
+      tb.textContent = T.running ? 'Pause' : (T.remaining === total ? 'Start' : (done ? 'Start' : 'Resume'));
+    }
+    function tick(){ if (!T.running) return; T.remaining = T.end - performance.now(); if (T.remaining <= 0){ T.remaining = 0; T.running = false; } render(); if (T.running) T.raf = requestAnimationFrame(tick); }
+    T.start = () => { if (T.remaining <= 0) T.remaining = total; T.running = true; T.end = performance.now() + T.remaining; tick(); };
+    T.pause = () => { if (!T.running) return; T.remaining = Math.max(0, T.end - performance.now()); T.running = false; cancelAnimationFrame(T.raf); render(); };
+    T.toggle = () => T.running ? T.pause() : T.start();
+    T.reset = () => { T.running = false; cancelAnimationFrame(T.raf); T.remaining = total; render(); };
+    T.set = ms => { const r = T.running; T.pause(); T.remaining = ms; if (r) T.start(); else render(); }; // for rehearsal/testing
+    box.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; e.stopPropagation(); T[b.dataset.act](); });
+    timers[key] = T; render();
+  });
+  window.__timers = timers;
+
+  // ---- share-back call-up ----
+  // Try a read-only GET of /api/state so we only call groups that have members.
+  // The live API currently sends no CORS Access-Control-Allow-Origin and no
+  // membership list, so this usually falls back to DECK_CONFIG.shareGroups.
+  const SHAPES = window.PROOF_SHAPES || [];
+  const SHARE_STATE_URL = 'https://proof-groups.vercel.app/api/state';
+  function defaultShareCount(){
+    const max = SHAPES.length || 20;
+    const n = parseInt(C.shareGroups, 10);
+    if (!isNaN(n) && n >= 1) return Math.min(n, max);
+    return Math.min(6, max);
+  }
+  function indicesFromState(data){
+    if (!data || typeof data !== 'object') return null;
+    const counts = data.counts || data.tally || (data.groups && data.groups.counts);
+    if (Array.isArray(counts)) {
+      const idx = counts.map((c,i) => (Number(c) > 0 ? i : -1)).filter(i => i >= 0 && i < SHAPES.length);
+      return idx.length ? idx : null;
+    }
+    if (data.members && typeof data.members === 'object' && !Array.isArray(data.members)) {
+      const set = [...new Set(Object.values(data.members).map(Number).filter(g => g >= 0 && g < SHAPES.length))].sort((a,b) => a-b);
+      return set.length ? set : null;
+    }
+    if (Array.isArray(data.openGroups)) {
+      const idx = data.openGroups.map(Number).filter(i => i >= 0 && i < SHAPES.length);
+      return idx.length ? idx : null;
+    }
+    if (typeof data.open === 'number' && data.open > 0) {
+      return Array.from({ length: Math.min(data.open, SHAPES.length) }, (_, i) => i);
+    }
+    return null;
+  }
+  let shareIdxs = Array.from({ length: defaultShareCount() }, (_, i) => i);
+  let sharePos = 0;
+  const shareSlide = document.querySelector('.scall');
+  function isShare(){ return slides[cur] === shareSlide; }
+  function renderShare(){
+    if (!shareSlide || !shareIdxs.length) return;
+    sharePos = Math.max(0, Math.min(shareIdxs.length - 1, sharePos));
+    const gi = shareIdxs[sharePos];
+    const s = SHAPES[gi] || { name: 'Group ' + (gi + 1) };
+    const num = document.getElementById('shareGroupNum');
+    const name = document.getElementById('shareGroupName');
+    const glyph = document.getElementById('shareGlyph');
+    const prog = document.getElementById('shareProgress');
+    if (num) num.textContent = 'Group ' + (gi + 1);
+    if (name) name.textContent = s.name;
+    if (glyph && typeof window.shapeSVG === 'function') glyph.innerHTML = window.shapeSVG(gi, s.name);
+    if (prog) prog.textContent = (sharePos + 1) + ' of ' + shareIdxs.length;
+  }
+  renderShare();
+  (function loadShareGroups(){
+    const ctrl = new AbortController();
+    const to = setTimeout(() => ctrl.abort(), 2500);
+    fetch(SHARE_STATE_URL, { method: 'GET', cache: 'no-store', signal: ctrl.signal })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(data => {
+        const idx = indicesFromState(data);
+        if (idx) { shareIdxs = idx; renderShare(); }
+      })
+      .catch(() => {})
+      .finally(() => clearTimeout(to));
+  })();
+  function shareNext(){
+    if (isShare() && sharePos < shareIdxs.length - 1) { sharePos += 1; renderShare(); return true; }
+    return false;
+  }
+  function sharePrev(){
+    if (isShare() && sharePos > 0) { sharePos -= 1; renderShare(); return true; }
+    return false;
+  }
+
+  // ---- what we heard (insights.json) ----
+  const insightsSlide = document.querySelector('.sheard');
+  const insightsRoot = document.getElementById('insightsRoot');
+  let insightsTimer = null;
+  let insightsData = null;
+  function stopInsightsPoll(){
+    if (insightsTimer) { clearInterval(insightsTimer); insightsTimer = null; }
+  }
+  const DEFAULT_INSIGHT_THEMES = [
+    { title: 'Best insight', detail: '' },
+    { title: 'Open challenge', detail: '' },
+    { title: 'One idea', detail: '' }
+  ];
+  function fitInsights(){
+    if (!insightsSlide || !insightsSlide.classList.contains('active')) return;
+    const body = insightsSlide.querySelector('.body');
+    const headline = insightsSlide.querySelector('.headline');
+    const titles = [...insightsSlide.querySelectorAll('.th')];
+    const details = [...insightsSlide.querySelectorAll('.td')];
+    const takes = [...insightsSlide.querySelectorAll('.gt')];
+    if (!body) return;
+    const h0 = 36, t0 = 40, d0 = 24, g0 = 22;
+    const apply = (h, tt, dd, gg) => {
+      if (headline) headline.style.fontSize = h + 'px';
+      titles.forEach(el => el.style.fontSize = tt + 'px');
+      details.forEach(el => el.style.fontSize = dd + 'px');
+      takes.forEach(el => el.style.fontSize = gg + 'px');
+    };
+    apply(h0, t0, d0, g0);
+    let h = h0, tt = t0, dd = d0, gg = g0, guard = 0;
+    while (guard++ < 24 && (body.scrollHeight > body.clientHeight + 2 || insightsSlide.scrollHeight > 1080)) {
+      h = Math.max(28, h - 2);
+      tt = Math.max(28, tt - 1);
+      dd = Math.max(18, dd - 1);
+      gg = Math.max(18, gg - 1);
+      apply(h, tt, dd, gg);
+    }
+  }
+  function shapeForGroup(name){
+    const i = SHAPES.findIndex(s => s.name === name);
+    return i >= 0 ? { i, s: SHAPES[i] } : { i: -1, s: null };
+  }
+  function splitInsightGroups(groups, themes){
+    const n = themes.length;
+    const cols = Array.from({ length: n }, () => []);
+    if (!groups.length) return cols;
+    const named = groups.some(g => g && g.theme);
+    if (named) {
+      groups.forEach(g => {
+        let i = themes.findIndex(th => th.title === g.theme);
+        if (i < 0) i = n - 1;
+        cols[i].push(g);
+      });
+      return cols;
+    }
+    let offset = 0;
+    const total = groups.length;
+    for (let i = 0; i < n; i++) {
+      const take = Math.ceil((total - offset) / (n - i));
+      cols[i] = groups.slice(offset, offset + take);
+      offset += take;
+    }
+    return cols;
+  }
+  function insightThemes(data){
+    const incoming = Array.isArray(data.themes) ? data.themes.filter(t => t && (t.title || t.detail)) : [];
+    const themes = incoming.slice(0, 3).map(t => ({ title: t.title || '', detail: t.detail || '' }));
+    while (themes.length < 3) themes.push({ title: DEFAULT_INSIGHT_THEMES[themes.length].title, detail: '' });
+    themes.forEach((t, i) => { if (!t.title) t.title = DEFAULT_INSIGHT_THEMES[i].title; });
+    return themes;
+  }
+  function renderInsights(data){
+    if (!insightsRoot) return;
+    const ready = data && data.status === 'ready';
+    if (!ready) {
+      insightsRoot.className = 'ins pending';
+      insightsRoot.removeAttribute('data-n');
+      insightsRoot.innerHTML = '<div class="card pcard"><img src="assets/mascot.svg" alt="">' +
+        '<div><div class="pmsg">Collecting what we heard.</div>' +
+        '<div class="pnote">This fills in after share&nbsp;back.</div></div></div>';
+      return;
+    }
+    const themes = insightThemes(data);
+    const groups = Array.isArray(data.groups) ? data.groups.slice(0, 8) : [];
+    const next = Array.isArray(data.nextSteps) ? data.nextSteps.slice(0, 3) : [];
+    const cols = splitInsightGroups(groups, themes);
+    const headline = data.headline ? '<div class="headline">' + esc(data.headline) + '</div>' : '';
+    const colsHtml = '<div class="cols">' + themes.map((th, i) => {
+      const chips = cols[i].map(g => {
+        const name = g.group || 'Group';
+        const sh = shapeForGroup(name);
+        const glyph = sh.s && typeof window.shapeSVG === 'function' ? window.shapeSVG(sh.i, sh.s.name) : '';
+        return '<div class="gchip">' + glyph + '<div><div class="gn">' + esc(name) + '</div>' +
+          (g.takeaway ? '<div class="gt">' + esc(g.takeaway) + '</div>' : '') + '</div></div>';
+      }).join('');
+      return '<div class="card col"><div class="th">' + esc(th.title) +
+        '</div>' + (th.detail ? '<div class="td">' + esc(th.detail) + '</div>' : '') +
+        (chips ? '<div class="grows">' + chips + '</div>' : '') + '</div>';
+    }).join('') + '</div>';
+    const nextHtml = next.length ? '<div class="next"><div class="t">Next steps</div><ol>' +
+      next.map((n,i) => '<li><b>' + (i+1) + '</b>' + esc(n) + '</li>').join('') + '</ol></div>' : '';
+    insightsRoot.className = 'ins ready';
+    insightsRoot.setAttribute('data-n', String(themes.length));
+    insightsRoot.innerHTML = headline + colsHtml + nextHtml;
+    fitInsights();
+    tightenOrphans(insightsRoot);
+  }
+  function fetchInsights(){
+    return fetch('/insights.json', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(data => { insightsData = data; renderInsights(data); })
+      .catch(() => { if (!insightsData) renderInsights({ status: 'pending' }); });
+  }
+  function startInsightsPoll(){
+    fetchInsights();
+    stopInsightsPoll();
+    insightsTimer = setInterval(fetchInsights, 20000);
+  }
+  renderInsights({ status: 'pending' });
+
+  function tightenOrphans(root){
+    const scope = root || document;
+    const pretty = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('text-wrap', 'pretty');
+    const sel = pretty
+      ? '.helper li span, .bt, .td, .gt, .pnote, .s, .lede, .how, .rb, .qt, .headline, .pmsg, .th, .sub, .next li'
+      : '.helper li span, .bt, .td, .gt, .pnote, .s, .lede, .how, .rb, .qt, .headline, .pmsg, .th, .sub, .next li, .h1, .bh, .rh, .ph2, .prompt-text';
+    scope.querySelectorAll(sel).forEach(el => {
+      if (el.closest('.chrome, .footer, .keys, .btn, .qn, .mins')) return;
+      const cs = getComputedStyle(el);
+      if (cs.whiteSpace === 'nowrap') return;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+        acceptNode(n){
+          if (!n.textContent || !n.textContent.trim()) return NodeFilter.FILTER_REJECT;
+          const p = n.parentElement;
+          if (p && p.closest('script, style, kbd, .qn, a, code, .wp')) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      let last = null;
+      while (walker.nextNode()) last = walker.currentNode;
+      if (!last) return;
+      const raw = last.textContent;
+      if (/\u00A0\S+\s*$/.test(raw)) return;
+      if (/https?:\/\/|\w+\.com\//.test(raw)) return;
+      last.textContent = raw.replace(/(\S+)[ \t]+(\S+)(\s*)$/, '$1\u00A0$2$3');
+    });
+  }
+  tightenOrphans();
+
+
+  // ---- thank-you confetti ----
+  const thanksSlide = document.querySelector('.sthanks');
+  const thanksCanvas = document.getElementById('thanksConfetti');
+  const HEADER_SAFE = 140;
+  const THANKS_PALETTE = [
+    { fill:'#FEF852', stroke:'#111111', shadow:'#111111' },
+    { fill:'#FEF852', stroke:'#111111', shadow:'#111111' },
+    { fill:'#FFFFFF', stroke:'#111111', shadow:'#111111' },
+    { fill:'#111111', stroke:'#FEF852', shadow:'#FEF852' }
+  ];
+  let thanksRaf = 0;
+  let thanksPieces = [];
+  let thanksLast = 0;
+  let thanksRand = Math.random;
+  function mulberry32(a){
+    return function(){ let t = a += 0x6D2B79F5; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  }
+  function drawThanksShape(ctx, shape, pal, x, y, size, rot){
+    if (!shape || !shape.d) return;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    const sc = size / 112;
+    ctx.scale(sc, sc);
+    ctx.translate(-50, -50);
+    const p = new Path2D(shape.d);
+    ctx.save();
+    ctx.translate(5, 5);
+    ctx.fillStyle = pal.shadow;
+    ctx.fill(p, 'evenodd');
+    ctx.restore();
+    ctx.fillStyle = pal.fill;
+    ctx.fill(p, 'evenodd');
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = pal.stroke;
+    ctx.stroke(p);
+    ctx.restore();
+  }
+  function makeThanksPiece(burst, rand){
+    const shape = SHAPES[Math.floor(rand() * SHAPES.length)];
+    const pal = THANKS_PALETTE[Math.floor(rand() * THANKS_PALETTE.length)];
+    const angle = -Math.PI/2 + (rand()-0.5) * Math.PI * 1.35;
+    const speed = burst ? (5 + rand()*12) : (1 + rand()*3);
+    return {
+      shape, pal,
+      x: 960 + (rand()-0.5)*80,
+      y: burst ? 430 + (rand()-0.5)*40 : HEADER_SAFE + 20,
+      vx: Math.cos(angle)*speed + (rand()-0.5)*2,
+      vy: Math.sin(angle)*speed,
+      vr: (rand()-0.5)*0.12,
+      rot: rand()*Math.PI*2,
+      size: 36 + rand()*56,
+      g: 0.11 + rand()*0.06
+    };
+  }
+  function paintThanks(){
+    if (!thanksCanvas) return;
+    const ctx = thanksCanvas.getContext('2d');
+    ctx.clearRect(0,0,1920,1080);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, HEADER_SAFE, 1920, 1080 - HEADER_SAFE);
+    ctx.clip();
+    thanksPieces.forEach(p => drawThanksShape(ctx, p.shape, p.pal, p.x, p.y, p.size, p.rot));
+    ctx.restore();
+  }
+  function stopThanksConfetti(){
+    if (thanksRaf) { cancelAnimationFrame(thanksRaf); thanksRaf = 0; }
+  }
+  function startThanksConfetti(){
+    if (!thanksCanvas) return;
+    stopThanksConfetti();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    thanksRand = mulberry32((performance.now() ^ 0x9E3779B9) >>> 0);
+    const rand = thanksRand;
+    thanksPieces = [];
+    if (reduce) {
+      const n = 16;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2;
+        const rx = 640 + (i % 2) * 40;
+        const ry = 300 + (i % 3) * 16;
+        thanksPieces.push({
+          shape: SHAPES[i % SHAPES.length],
+          pal: THANKS_PALETTE[i % THANKS_PALETTE.length],
+          x: 960 + Math.cos(a)*rx,
+          y: 530 + Math.sin(a)*ry,
+          rot: a * 0.4,
+          size: 40 + (i % 5)*8
+        });
+      }
+      paintThanks();
+      return;
+    }
+    for (let i = 0; i < 100; i++) thanksPieces.push(makeThanksPiece(true, rand));
+    for (let i = 0; i < 28; i++) {
+      const p = makeThanksPiece(true, rand);
+      p.x = 960 + (rand()-0.5)*420;
+      p.y = Math.max(HEADER_SAFE + 30, 360 + (rand()-0.5)*160);
+      p.vy = (rand()-0.7)*8;
+      p.vx = (rand()-0.5)*10;
+      thanksPieces.push(p);
+    }
+    thanksLast = performance.now();
+    function tick(now){
+      const dt = Math.min(32, now - thanksLast) / 16.67;
+      thanksLast = now;
+      for (const p of thanksPieces){
+        p.vy += p.g * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vr * dt;
+        p.vx *= Math.pow(0.998, dt);
+        if (p.y > 1180 || p.x < -120 || p.x > 2040) {
+          const n = makeThanksPiece(false, rand);
+          Object.assign(p, n, { y: HEADER_SAFE + 8 + rand()*40, vy: 1+rand()*4, x: 80+rand()*1760 });
+        }
+      }
+      paintThanks();
+      thanksRaf = requestAnimationFrame(tick);
+    }
+    paintThanks();
+    thanksRaf = requestAnimationFrame(tick);
+  }
+
+  // ---- navigation ----
+  let cur = 0;
+  function go(i){
+    const next = Math.max(0, Math.min(slides.length-1, i));
+    if (shareSlide && slides[next] === shareSlide && slides[cur] !== shareSlide) {
+      sharePos = next > cur ? 0 : shareIdxs.length - 1;
+      renderShare();
+    }
+    cur = next;
+    slides.forEach((s,j) => s.classList.toggle('active', j===cur));
+    history.replaceState(null, '', '#' + (cur+1));
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    if (insightsSlide) {
+      if (slides[cur] === insightsSlide) startInsightsPoll();
+      else stopInsightsPoll();
+    }
+    if (thanksSlide) {
+      if (slides[cur] === thanksSlide) startThanksConfetti();
+      else stopThanksConfetti();
+    }
+    if (typeof fitInsights === 'function') fitInsights();
+  }
+  const ROOM_URL = 'https://proof-groups.vercel.app/room'; // projector view only, never the admin page
+  const curTimer = () => { const b = slides[cur].querySelector('[data-timer]'); return b ? timers[b.dataset.timer] : null; };
+  addEventListener('keydown', e => {
+    const k = e.key, t = curTimer();
+    if (['ArrowRight','ArrowDown','PageDown'].includes(k)) { e.preventDefault(); if (!shareNext()) go(cur+1); }
+    else if (['ArrowLeft','ArrowUp','PageUp'].includes(k)) { e.preventDefault(); if (!sharePrev()) go(cur-1); }
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(slides.length-1);
+    else if ((k === ' ' || k === 'Enter') && t) {
+      if (k === 'Enter' && document.activeElement && document.activeElement.tagName === 'BUTTON') return; // let button handle it
+      e.preventDefault(); t.toggle();
+    }
+    else if (k === ' ' && !t) { e.preventDefault(); if (!shareNext()) go(cur+1); }
+    else if ((k === 'r' || k === 'R') && t) t.reset();   // on timer slides R keeps resetting the timer
+    else if ((k === 'r' || k === 'R') && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); window.open(ROOM_URL, '_blank', 'noopener'); }
+    else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  });
+  document.addEventListener('click', e => { if (e.target.closest('button, a')) return; if (curTimer()) return; if (!shareNext()) go(cur+1); });
+
+  const SWIPE_MIN = 50;
+  let touchStart = null;
+  let swipeLockUntil = 0;
+  addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) { touchStart = null; return; }
+    const t = e.touches[0];
+    touchStart = { x: t.clientX, y: t.clientY };
+  }, {passive: true});
+  addEventListener('touchcancel', () => { touchStart = null; });
+  addEventListener('touchend', e => {
+    if (!touchStart || e.changedTouches.length !== 1) { touchStart = null; return; }
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStart.x;
+    const dy = t.clientY - touchStart.y;
+    touchStart = null;
+    const ax = Math.abs(dx), ay = Math.abs(dy);
+    if (ax < SWIPE_MIN || ax <= ay) return;
+    swipeLockUntil = performance.now() + 500;
+    if (e.cancelable) e.preventDefault();
+    if (dx < 0) { if (!shareNext()) go(cur+1); }
+    else go(cur-1);
+  }, {passive: false});
+  document.addEventListener('click', e => {
+    if (performance.now() < swipeLockUntil) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+
+
+  addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1),10); if (!isNaN(n) && n-1 !== cur) go(n-1); });
+  const h = parseInt(location.hash.slice(1), 10);
+  go(isNaN(h) ? 0 : h-1);
+  addEventListener('resize', fitInsights);
+})();
+</script>
+
+<script>
+(function(){
+  function overflowing(slide){
+    const body = slide.querySelector('.body');
+    const chrome = slide.querySelector('.chrome');
+    const footer = slide.querySelector('.footer');
+    const steps = slide.querySelector('.steps');
+    const cards = [...slide.querySelectorAll('.q')];
+    if (!body || !cards.length) return false;
+    const chromeBottom = chrome ? chrome.getBoundingClientRect().bottom : 0;
+    const footerTop = footer ? footer.getBoundingClientRect().top : 1080;
+    const stepsTop = steps ? steps.getBoundingClientRect().top : chromeBottom;
+    const cardBottom = cards[cards.length-1].getBoundingClientRect().bottom;
+    if (stepsTop < chromeBottom + 8) return true;
+    if (cardBottom + 12 > footerTop - 8) return true; // yellow offset shadow
+    if (body.scrollHeight > body.clientHeight + 2) return true;
+    return false;
+  }
+  function fitQuestions(){
+    const slide = document.querySelector('.slide.sqs');
+    const qts = slide ? [...slide.querySelectorAll('.qt')] : [];
+    if (!slide || !qts.length || !slide.classList.contains('active')) return;
+    const min = 36;
+    let size = 52;
+    const apply = s => qts.forEach(el => { el.style.fontSize = s + 'px'; });
+    apply(size);
+    while (size > min && overflowing(slide)) {
+      size -= 1;
+      apply(size);
+    }
+    slide.dataset.qtSize = String(size);
+    slide.dataset.qtOverflow = overflowing(slide) ? '1' : '0';
+  }
+  const slide = document.querySelector('.slide.sqs');
+  if (slide) new MutationObserver(fitQuestions).observe(slide, { attributes: true, attributeFilter: ['class'] });
+  fitQuestions();
+  addEventListener('resize', fitQuestions);
+})();
+</script>
+</body>
+</html>

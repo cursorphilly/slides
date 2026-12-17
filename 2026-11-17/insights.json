@@ -1,0 +1,21 @@
+{
+  "status": "ready",
+  "updatedAt": "2026-11-17T20:01:00-05:00",
+  "headline": "Trust comes first. The spark stays human.",
+  "themes": [
+    {
+      "title": "Best insight",
+      "detail": "The creative vision, art, real connection, and the purpose behind the work should stay human."
+    },
+    {
+      "title": "Open challenge",
+      "detail": "Money, personal info, messages, and paperwork stay manual until we can check an agent won't surprise us. Where is the line when it runs a whole project?"
+    },
+    {
+      "title": "One idea",
+      "detail": "A tool that runs fast searches across two databases at once."
+    }
+  ],
+  "groups": [],
+  "nextSteps": []
+}
